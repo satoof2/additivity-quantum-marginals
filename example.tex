@@ -43,6 +43,11 @@ The plane with first coordinate 4 forces the magnitude at $441$ to be twice thei
 \]
 The cell $145$ rules out a second binary point. At the same time the endpoint $t=1/2$ is a fractional witness to nonadditivity. A weak score separation would therefore be insufficient in Lemma~\ref{threshold}.
 
+For example the third layer contains the two variable cells $413$ and $323$, with opposite signs. The plane with first coordinate 3 next equates the magnitudes at $323$ and $351$. The two chains meet at $235$. Finally the exceptional plane has the equation
+\[
+ (Y-X)_{413}+(Y-X)_{422}+(Y-X)_{441}=0 .
+\]
+Thus the same constraint that caps the parameter at $1/2$ also precludes a second binary solution. The matrix of the fifteen plane equations restricted to the eleven cells has rank ten.
 \subsection{Why the double reconstruction count is 33}
 The aggregate counts of two labeled copies must be $2X$ or $2X+\Delta$. The first choice forces the original duplicated array. For the second, each layer has two cells of absolute change one. In four layers these have opposite signs, so one copy makes the exchange and the other remains unchanged. In the layer containing $441$, both copies lose that cell, and the two positive cells must go to different copies. In either case there are exactly two choices per layer. This description works for each choice of height axis. The total number is
 \[
@@ -50,6 +55,13 @@ The aggregate counts of two labeled copies must be $2X$ or $2X+\Delta$. The firs
 \]
 The two aggregate arrays and the 33 labeled arrays count different objects.
 
+\paragraph{Counting labeled arrays at every scale.}
+For $m$ copies the aggregate is $mX+l\Delta$ with integer $0\le l\le\lfloor m/2\rfloor$. In each ordinary layer choose the $l$ copies that move one occupied cell to its alternative. In the exceptional layer choose $l$ copies for each of the two destinations, with disjoint choices. Once those choices are made there is no further freedom. Hence for each height axis
+\begin{equation}\label{binary-count}
+ b_m=\sum_{l=0}^{\lfloor m/2\rfloor}
+ \binom ml^4\binom ml\binom{m-l}l .
+\end{equation}
+For example, $b_3=1+3^4\cdot3\cdot2=487$. The aggregate count is still only two. All copies are labeled and their individual layer sums are fixed.
 \subsection{A second state with identical marginal matrices}
 Choose a height axis and denote the corresponding height table by $H$. In the remaining coordinates, kept in their original order, start with $R=2\diag(H)$ on $\C^5\otimes\C^5$. The following pairs of basis indices are the projections of the two unit-change cells in each layer.
 \begin{center}
@@ -70,6 +82,77 @@ Decrease by two the diagonal entry at the projection of $441$. Call the result $
 
 Within each pair both indices differ, so the off-diagonal terms vanish under either partial trace. The diagonal difference is the projection of $\Delta$ along the height axis and has zero row and column sums. Hence $R/120$ and $R_*/120$ have the same three spectra and the same marginal matrices. All marginal eigenvalues are simple, so any local unitary identifying the two would be diagonal in both factors. It cannot create the displayed off-diagonal entries.
 
+\subsection{An explicit disk of states in the same example}
+We can see the mechanism of Section~\ref{sec:disk} here without solving an implicit equation. Choose height $z$ and use trace $60$ throughout this construction. In each layer let $u_k$ be the projection of the unique occupied zero-score cell. Let $v_k$ denote the projected empty cell for $k=2,\dots,5$. In the first layer there are two empty destinations, $35$ and $53$.
+\[
+ \begin{array}{c|ccccc}
+ k&1&2&3&4&5\\\hline
+ u_k&44&51&32&15&23\\
+ v_k&35,\ 53&42&41&24&14
+ \end{array}
+\]
+For $0\le t\le1/2$ choose the following unit vectors on the five mutually disjoint blocks. Only the first block carries a varying phase.
+\begin{align*}
+ \psi_1&=\sqrt{1-2t}\,|44\rangle+
+            e^{i\theta}\sqrt t\,|35\rangle+\sqrt t\,|53\rangle,\\
+ \psi_k&=\sqrt{1-t}\,|u_k\rangle+\sqrt t\,|v_k\rangle
+                    \qquad(2\le k\le5).
+\end{align*}
+On block $k$ replace the original matrix $(k-1)I+|u_k\rangle\langle u_k|$ by $(k-1)I+|\psi_k\rangle\langle\psi_k|$. Leave all other entries of $\diag(A)$ unchanged and call the result $B(t,\theta)$. The global eigenvalues are unchanged since each projector has rank one. All positions within a block have distinct row indices and distinct column indices. Thus every new off-diagonal term vanishes in both partial traces, including the term between $35$ and $53$. The diagonal change is $t\sum_k\Delta_{ijk}$ at position $ij$. Both marginal matrices are fixed. At $t=0$ the matrix is $\diag(A)$, and at $(1/2,0)$ it is $R_*/2$.
+
+To distinguish the orbits take the product of the six entries pointing from each source to its destinations:
+\begin{align*}
+ P(B)&=B_{35,44} B_{53,44} B_{42,51}
+          B_{41,32} B_{24,15} B_{14,23}\\
+ &=t^3(1-2t)(1-t)^2 e^{i\theta}.
+\end{align*}
+In this slice a local unitary relating two states is diagonal. Every row phase and every column phase occurs equally often with each sign in the product. The phase of $P(B)$ therefore recovers $\theta$ modulo $2\pi$ whenever $0<t<1/2$. The entry $B_{35,35}=t$ recovers the radius. For any $0<t_0<1/2$, the normalized family $B(t,\theta)/60$ for $0\le t\le t_0$ embeds a closed disk in the quotient. At $t=1/2$ the product vanishes, so this argument intentionally stops short of that endpoint.
+
+\subsection{Why the entire quotient is a sphere in this example}
+The explicit disk proves existence of many orbits. To exhaust all of them, we return to the level projections \eqref{level}. We first work with height $z$. The marginal spectra are simple, so the allowed basis changes on the slice are diagonal phases. In particular $Y$ is constant on each orbit there. The fractional calculation forces $Y=X+t\Delta$ for a unique $0\le t\le1/2$.
+
+\paragraph{Recovering the blocks.}
+In layer $k$ let $S_k$ consist of the projections of its zero-score cells. Outside $S_k$ the diagonal of $Q_k$ is forced to zero or one. Such basis vectors cannot couple to any other vector under $Q_k$. On $S_k$ the trace is one since exactly one of its original cells was occupied and the layer sum is unchanged. The restriction is therefore a rank-one projection. The five sets $S_k$ are disjoint. On $S_k$ all the other $Q_j$ act as the identity for $j<k$ and as zero for $j>k$, because the original heights there are $k-1$ and $k$. Hence every solution has precisely the block form above, now allowing every amplitude its own phase. The moduli are prescribed by $t$.
+
+\paragraph{Counting the independent phases.}
+For $0<t<1/2$ choose the phase of each block vector so its source amplitude is positive. Six relative phases remain, one for each arrow $u\to v$ in the product $P(B)$. Let $W$ be the real matrix with the six columns $h_v-h_u$, using the ten row and column coordinates. Its kernel consists precisely of multiples of $(1,1,1,1,1,1)$.
+
+Indeed an arbitrary real vector of six transfers assigns its coefficient to the corresponding destination and subtracts it at the source. This parametrizes all signed changes on the eleven cells having zero sum on every height layer, since each layer has one source. The other two sets of sums are exactly $W$ applied to the transfer vector. The previously computed kernel on the eleven cells is the line through $\Delta$, whose six destination coefficients are all one.
+
+Local diagonal phases act by addition of $W^{\mathsf T}d$ modulo $2\pi$. Two lists with equal sum modulo $2\pi$ have real lifts whose difference sums to zero, by adjusting one lift by an integer multiple of $2\pi$. This difference belongs to $\operatorname{im}W^{\mathsf T}=(\ker W)^\perp$. Thus the product phase is a complete invariant for each interior $t$.
+
+\paragraph{The endpoints.}
+At $t=0$ there is just the diagonal state. At $t=1/2$ the source $44$ has disappeared from the first vector. Only the difference of its two destination phases matters. Adding a common angle to those two phases does not change that projector. We can use this freedom to set the sum of all six angles to zero and remove them by local phases as above. Thus the second endpoint is also a single orbit.
+
+The continuous map given by $B(t,\theta)$ therefore induces a bijection from the cylinder with each end circle collapsed separately onto the orbit space. This is a homeomorphism by compactness and Hausdorffness. The collapsed cylinder is a sphere, as the following coordinates show:
+\[
+ (t,\theta)\longmapsto
+ (\sin(2\pi t)\cos\theta,\ \sin(2\pi t)\sin\theta,\ \cos(2\pi t)).
+\]
+The other choices of height have the same eleven cells and the same six-transfer argument. The exceptional layer is the one containing $441$. Within each block the projected cells have distinct first and second indices by the strict decrease of the coordinate weights. Thus all three quotients are homeomorphic to $S^2$. This classification uses the specific one-dimensional fractional fiber and block structure of the example.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ink,thick] (-1.35,0)--(1.35,0);
+\foreach \x in {-1.35,0,1.35} \fill[sea] (\x,0) circle(2pt);
+\node[below] at (-1.35,0) {$0$};
+\node[below] at (0,0) {$t$};
+\node[below] at (1.35,0) {$1/2$};
+\draw[->,ink] (1.8,0)--(2.7,0);
+\draw[ink] (3.35,0) ellipse (.28 and .9);
+\draw[ink] (3.35,.9)--(5.65,.9) (3.35,-.9)--(5.65,-.9);
+\draw[ink] (5.65,0) ellipse (.28 and .9);
+\draw[sea,very thick] (4.5,0) ellipse (.28 and .9);
+\draw[->,ink] (6.3,0)--(7.2,0);
+\draw[ink,thick] (8.85,0) circle (1.18);
+\draw[sea,very thick] (8.85,0) ellipse (.32 and 1.18);
+\foreach \x in {7.67,10.03} \fill[sea] (\x,0) circle(2pt);
+\node[ink] at (0,-1.58) {Fractional segment};
+\node[ink] at (4.5,-1.58) {Parameter cylinder};
+\node[ink] at (8.85,-1.58) {Orbit space};
+\end{tikzpicture}
+
+\small Each interior value of $t$ carries one circle of phases. Each endpoint carries just one orbit.
+\end{center}
 \subsection{Counting the stretched multiplicities}
 For all three choices of height,
 \begin{equation}\label{floor}
@@ -83,6 +166,12 @@ The maximal-score subspace is the tensor product over score ties of the irreduci
 
 Constant-height blocks contribute only determinant powers. Each of the five variable blocks has score $-a_k$ and consists of the projected zero-score cells at that layer. Exactly one position has height $k$ and the others height $k-1$. Its representation is the determinant to power $m(k-1)$ times the $m$th symmetric power of the standard representation of that block. Its monomial basis distributes $m$ units among those positions.
 
+For a block of size $s$ the highest weight splits explicitly as
+\[
+ (mk,m(k-1),\ldots,m(k-1))
+ =m(k-1)(1,\ldots,1)+(m,0,\ldots,0).
+\]
+After removing the determinant factor, a basis consists of $x_1^{b_1}\cdots x_s^{b_s}$ with $\sum b_i=m$. The exponents retain the total at each position. Permuting the copies contributes no additional monomial. This explains why the binomial factors in \eqref{binary-count} will disappear.
 The total in each block enforces the height sum. The target local weight enforces the other two sets of plane sums. Thus the monomials at that weight correspond exactly to integer arrays $mX+l\Delta$ in $[0,m]$. Cell $145$ makes $l$ integral and $441$ forces $0\le l\le m/2$, proving \eqref{floor}. In particular $g_1=1$ and $g_2=2$ despite the 33 labeled reconstructions at scale two.
 
 \paragraph{Reproducibility.}

@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=25mm,headheight=15pt]{geometry}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\usepackage{tikz}
 \definecolor{ink}{HTML}{193652}
 \definecolor{sea}{HTML}{00665B}
 \usepackage[colorlinks=true,allcolors=sea,pdftitle={Additivity and Uniqueness in Discrete Tomography and the Quantum Marginal Problem}]{hyperref}
@@ -38,7 +39,7 @@ Tomography and the Quantum Marginal Problem\par}
 \end{center}
 
 \begin{abstract}
-Let $A$ be a nonzero rectangular array of nonnegative reals weakly decreasing along rows and columns. Prescribe the global spectrum of a bipartite state by the entries of $A$ and its two marginal spectra by the row and column sums, all divided by the sum of the entries. We prove that the space of solutions modulo local unitaries is a point exactly when strict comparisons between entries of $A$ can be realized by sums of row and column scores. Otherwise every neighborhood of the diagonal orbit contains an embedded closed disk centered there. The construction allows repeated eigenvalues and zero entries. For integral arrays we relate this dichotomy to uniqueness under layer replication, fractional reconstruction, and boundedness of stretched Kronecker coefficients. An eleven-cell calculation in a classical example separates uniqueness at the original scale from uniqueness at every scale.
+Let $A$ be a nonzero rectangular array of nonnegative reals weakly decreasing along rows and columns. Prescribe the global spectrum of a bipartite state by the entries of $A$ and its two marginal spectra by the row and column sums, all divided by the sum of the entries. We prove that the space of solutions modulo local unitaries is a point exactly when strict comparisons between entries of $A$ can be realized by sums of row and column scores. Otherwise every neighborhood of the diagonal orbit contains an embedded closed disk centered there. The construction allows repeated eigenvalues and zero entries. For integral arrays we relate this dichotomy to uniqueness under layer replication, fractional reconstruction, and boundedness of stretched Kronecker coefficients. In a classical example eleven cells control the entire fractional fiber. We show how a segment of fractional reconstructions lifts to a sphere of quantum orbits.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -46,6 +47,17 @@ Let $A$ be a nonzero rectangular array of nonnegative reals weakly decreasing al
 \bigskip
 \noindent{\sffamily\bfseries\color{ink}Guide to the proofs}\par
 The quantum argument in Sections~\ref{sec:states}--\ref{sec:disk} uses matrix analysis and the implicit function theorem. Section~\ref{sec:kr} uses a branching result of Paradan to connect it to multiplicities. Appendix~\ref{sec:alternative} gives a separate invariant-theoretic proof of the converse for integral arrays.
+\par\bigskip
+\noindent{\sffamily\bfseries\color{ink}Notation used throughout}\par
+\smallskip
+\noindent\begin{tabular}{@{}lp{.78\linewidth}@{}}\toprule
+$X,A,N$ & Binary array, height table, and sum of the heights\\
+$E,F,D$ & Row sums, column sums, and horizontal layer sizes\\
+$\gamma=D'$ & Heights in decreasing order, including zeros\\
+$\mathcal F_X$ & Fractional reconstructions with the prescribed plane sums\\
+$\M(A),o$ & Local unitary quotient and its diagonal orbit\\
+$b_m,g_m$ & Labeled reconstruction count and stretched multiplicity\\
+\bottomrule\end{tabular}
 \clearpage
 
 \section{Introduction}
@@ -70,6 +82,20 @@ Kemperman \cite[Theorem 4.50 and Remark 4.51]{kemperman} characterized strong un
 
 The relation between marginal spectra and representation theory is developed in \cite{klyachko,cm}. Paradan \cite[Proposition 2.3]{paradan} relates bounded nonzero stretching multiplicities to a single point in a reduced space. This supplies the step from boundedness to quantum uniqueness. We give the classical arguments explicitly to specify the quantifiers. The main additional step is to pass from failure of additivity to distinct quantum orbits, including in the presence of repeated rows and columns.
 
+\subsection{Three questions about the same data}
+It helps to keep the objects being counted separate. A reconstruction is a labeled array. A quantum solution is an orbit of matrices. A Kronecker coefficient is the dimension of a vector space. Even at the same scale their counts can differ.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Volume-sixty example (Section~\ref{sec:example}) & $m=1$ & $m=2$\\\midrule
+Labeled binary reconstructions & 1 & 33\\
+Aggregates after summing copies & 1 & 2\\
+Kronecker multiplicity & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Already at the original scale, the associated quantum space contains a disk. Section~\ref{sec:example} gives its entries explicitly. The all-scale conditions in Theorem~\ref{six} turn this discrepancy into a precise test for uniqueness.
+
 \section{Boxes, plane sums and height tables}\label{sec:boxes}
 Write $[p]=\{1,\ldots,p\}$. Let $X$ be the indicator of a nonempty down-set in $[p]\times[q]\times[h]$ with the coordinatewise order. Thus every occupied cell forces all cells with smaller or equal coordinates to be occupied. Choose the third axis as height. Put
 \[
@@ -80,6 +106,19 @@ The entries of $A$ decrease weakly in both directions and $X_{ijk}=\mathbf1_{\{k
 
 The decreasing list $\gamma$ of the $pq$ entries of $A$ is the conjugate partition $D'$, because $D_k$ counts columns of height at least $k$. This conjugation is essential in the quantum and representation-theoretic statements.
 
+\subsection{A small example to fix conventions}
+A plane sum fixes one coordinate and sums over the other two. A line sum would fix two coordinates. Only plane sums are prescribed here. Consider the following table and its two horizontal layers.
+\[
+ A=\begin{pmatrix}2&1\\1&0\end{pmatrix},\qquad
+ X_{\cdot\cdot1}=\begin{pmatrix}1&1\\1&0\end{pmatrix},\qquad
+ X_{\cdot\cdot2}=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+Here $N=4$ and $E=F=D=(3,1)$. Nevertheless the four eigenvalues of the unnormalized joint state are $(2,1,1,0)$, obtained by counting how many parts of $D$ reach each threshold $l=1,\ldots,4$. In general the two counting operations are inverse:
+\[
+ D_k=\#\{l:\gamma_l\ge k\},\qquad
+ \gamma_l=\#\{k:D_k\ge l\}.
+\]
+The scores $x=y=(1,0)$ give $x_i+y_j=A_{ij}$. Taking $z_k=1/2-k$ recovers the two layers by strict signs. The next lemma only needs the ordering of the heights.
 \begin{lemma}\label{threshold}
 Condition \eqref{comparison} is equivalent to the existence of $x_i,y_j,z_k$ for which $x_i+y_j+z_k$ is strictly positive on the occupied cells of $X$ and strictly negative elsewhere.
 \end{lemma}
@@ -109,12 +148,48 @@ Strict separation of the occupied and empty cells by coordinate scores is equiva
 Consequently uniqueness at every replication factor is equivalent to strict separation. At each fixed factor the truth of uniqueness is independent of the chosen axis.
 \end{prop}
 \begin{proof}
-Set $\sigma_a=2X_a-1$. Strict separation holds exactly when the convex hull of $\sigma_ab_a$ misses zero. Indeed its closest point to zero then has positive inner product with every vertex. If $\sum_a c_a\sigma_ab_a=0$ with $c_a\ge0$ and $\sum_a c_a=1$, then $Y_a=X_a-\sigma_ac_a$ gives a different member of $\mathcal F_X$. Conversely a different member gives these coefficients by dividing $|Y_a-X_a|$ by their total. A representation of zero with minimal support is affinely independent, so solving its integer linear system gives rational coefficients.
+\textit{Step 1. A separating score certifies uniqueness.}
+Put $\sigma_a=2X_a-1$. If $s_a=d\cdot b_a$ has the required signs, then for $Y\in\mathcal F_X$,
+\[
+ 0=d\cdot T(X-Y)=\sum_a s_a(X_a-Y_a).
+\]
+For an occupied cell both factors are nonnegative. For an empty cell both are nonpositive. The score is never zero, so equality implies $Y_a=X_a$ for every $a$.
+
+\textit{Step 2. Failure of separation gives a rational alternative.}
+Let $C$ be the convex hull of the signed columns $\sigma_ab_a$. If the nearest point $d$ of $C$ to zero is nonzero, moving from $d$ toward any vertex $v$ cannot decrease the squared norm. Differentiation gives
+\[
+ 0\le\left.\frac{d}{dt}\right|_{t=0^+}\|d+t(v-d)\|^2
+ =2d\cdot(v-d),\qquad d\cdot v\ge\|d\|^2>0.
+\]
+The three blocks of $d$ give separating scores. Hence if separation fails there are coefficients $c_a\ge0$ with $\sum c_a=1$ and $\sum c_a\sigma_ab_a=0$. Set $Y_a=X_a-\sigma_ac_a$. Each $c_a$ lies in $[0,1]$, so this changes each entry in the allowed direction, preserves all plane sums, and changes at least one entry.
+
+To obtain a common denominator choose such a representation with fewest positive coefficients. If its augmented columns $(\sigma_ab_a,1)$ were dependent, perturbing the coefficients along a dependence up to the first zero would shrink the support. They are therefore independent. The restricted system has a unique solution and integer data, so elimination gives rational coefficients.
+
+\textit{Step 3. An exact test at each denominator.}
 
 Average the $m$ copies of each layer of any competing reconstruction. This gives a point of the indicated grid in $\mathcal F_X$. If its average equals $X$, every entry of every copy is forced, since the endpoints of $[0,1]$ are extreme.
+Explicitly, let $B_{ijk,t}$ be the bit at the position $(i,j)$ in copy $t$ of layer $k$. For the average the three constraints read
+\[
+ Y_{ijk}=\frac1m\sum_{t=1}^m B_{ijk,t},\qquad
+ \sum_{jk}Y_{ijk}=E_i,\quad
+ \sum_{ik}Y_{ijk}=F_j,\quad
+ \sum_{ij}Y_{ijk}=D_k .
+\]
 
 Conversely, given a grid point $Y$, list each position $(i,j)$ of layer $k$ consecutively $mY_{ijk}$ times. Distribute the list cyclically among $m$ copies. Each run has length at most $m$, so a position occurs at most once in each copy. The list has length $mD_k$, giving exactly $D_k$ entries per copy. The other two sets of sums follow by adding over the copies. A different grid point thus gives a different binary array. The rationality above proves the assertion for all factors, and the grid description is symmetric in the axes.
 \end{proof}
+\paragraph{An illustration of the cyclic assignment.}
+Suppose $m=3$ and a layer has aggregate counts $(3,2,1,0)$ on its four positions. The list is $1,1,1,2,2,3$. Dealing from left to right gives the following incidence matrix.
+\[
+ \begin{array}{c|cccc|c}
+&1&2&3&4&\text{sum}\\\hline
+ t=1&1&1&0&0&2\\
+ t=2&1&1&0&0&2\\
+ t=3&1&0&1&0&2\\\hline
+ \sum_t&3&2&1&0&6
+ \end{array}
+\]
+Changing the order of the copies can give distinct binary arrays with the same aggregate. The argument proves equivalence of uniqueness at a binary vertex, without assuming a bijection of the two solution sets.
 
 \section{The quantum fiber and the diagonal orbit}\label{sec:states}
 We now allow arbitrary nonnegative real heights $A_{ij}$ decreasing weakly in each coordinate, with $N=\sum A_{ij}>0$. Retain $E,F$ for the row and column sums and $\gamma$ for the decreasing list of entries. On $\C^p\otimes\C^q$ use the product basis indexed by $u=(i,j)$ and write
@@ -131,6 +206,17 @@ Here $T_0$ is a diagonal matrix of size $pq$. The plane-sum map $T$ of Section~\
 \]
 The action is conjugation by $U\otimes V$ and the space carries the quotient topology. The actual density matrices are obtained by dividing by $N$. Denote the orbit of $T_0$ by $o$.
 
+\subsection{What the partial traces record}
+A density matrix is positive semidefinite with trace one. It may be pure or mixed. Write $|ij\rangle$ for a product basis vector and $H_{ij,kl}=\langle ij|H|kl\rangle$. Partial trace sums over the repeated index in one factor:
+\begin{align*}
+ (\Tr_2 H)_{ik}&=\sum_{j=1}^q H_{ij,kj},&
+ (\Tr_1 H)_{jl}&=\sum_{i=1}^p H_{ij,il},\\
+ \Tr_2(|ij\rangle\langle kl|)&=\delta_{jl}|i\rangle\langle k|,&
+ \Tr_1(|ij\rangle\langle kl|)&=\delta_{ik}|j\rangle\langle l|.
+\end{align*}
+Thus the diagonal of $H$ contributes its row and column sums. An off-diagonal entry changing both indices is invisible to both traces. An entry changing just one index is visible to exactly one trace. This distinction will determine which variables produce a deformation and which ones correct its errors.
+
+In the small example of Section~\ref{sec:boxes}, $T_0=\diag(2,1,1,0)$ and both partial traces are $\diag(3,1)$. The global spectrum is more restrictive than a requirement on the row and column sums of the diagonal. Rotating two eigenvectors can alter the diagonal without changing a single eigenvalue.
 \begin{theorem}[Quantum dichotomy]\label{quantum}
 The following are equivalent.
 \begin{enumerate}
@@ -142,12 +228,34 @@ The following are equivalent.
 If additivity fails, every neighborhood of $o$ contains an embedded closed two-dimensional disk with center $o$. There is also a nonconstant real symmetric analytic arc through $T_0$ with both marginal matrices fixed.
 \end{theorem}
 
+\subsection{From a quantum state back to a fractional array}\label{sec:projectors}
+For integral heights there is a direct connection to Section~\ref{sec:classical}. Take $H$ in the slice $\PP H=\PP T_0$. For each level $k=1,\ldots,h$ let $Q_k$ be the spectral projection of $H$ onto eigenvalues at least $k$. In an orthonormal eigenbasis $(v_l)$ put
+\begin{equation}\label{level}
+ Y_{ijk}=\langle ij|Q_k|ij\rangle
+       =\sum_{l:\gamma_l\ge k}|\langle ij|v_l\rangle|^2.
+\end{equation}
+These numbers lie in $[0,1]$ and are independent of choices inside a repeated eigenspace. Because $\gamma_l$ is a nonnegative integer at most $h$, the eigenvector $v_l$ occurs in exactly $\gamma_l$ of the projections. Consequently
+\[
+ H=\sum_{k=1}^h Q_k,\qquad
+ \sum_{ij}Y_{ijk}=\tr Q_k=D_k,\qquad
+ \sum_kY_{ijk}=H_{ij,ij}.
+\]
+Summing the last identity over $j$ or over $i$ gives $E_i$ or $F_j$ by the fixed marginal matrices. Thus $Y\in\mathcal F_X$. In particular this construction preserves each of the three sets of labeled plane sums.
+
+If $Y=X$, every diagonal entry of every $Q_k$ is zero or one. An orthogonal projection $Q$ satisfies $\|Qv\|^2=\langle v,Qv\rangle$ and $\|(I-Q)v\|^2=1-\langle v,Qv\rangle$ on unit vectors. Thus each $|ij\rangle$ is either fixed or killed by each $Q_k$. Summing the projections gives $H=T_0$. This proves directly that a different matrix in the slice supplies a different fractional reconstruction.
+
+There are two qualifications. The diagonals are taken in a chosen marginal eigenbasis, so a change within a repeated marginal eigenspace can change $Y$. Furthermore the $Q_k$ are nested projections, with $Q_{k+1}Q_k=Q_{k+1}$. Plane sums alone do not encode these operator equations. We use the map on the fixed slice and do not assume it is a bijection on orbit spaces. The score proof below also handles nonintegral heights.
 \subsection{Fixing the marginal matrices}
 Diagonalize the two marginals independently, in the prescribed order. On the resulting slice $\PP H=(\diag E,\diag F)$ the remaining group is
 \[
  R=Z_{\U(p)}(\diag E)\times Z_{\U(q)}(\diag F).
 \]
 Two slice points in the same local unitary orbit are related by an element of $R$. The slice quotient by $R$ maps homeomorphically to $\M(A)$ by compactness and the Hausdorff property of a compact group quotient.
+Here $Z_{\U(p)}(D)$ means the unitaries commuting with $D$. To check the orbit assertion, apply both partial traces to $H'=(U\otimes V)H(U\otimes V)^*$. The first transforms by $U$ alone, the second by $V$ alone:
+\[
+ \Tr_2 H'=U(\Tr_2 H)U^*,\qquad \Tr_1 H'=V(\Tr_1 H)V^* .
+\]
+If both ends lie in the slice, $U$ and $V$ must preserve each eigenspace of their respective marginal matrices. Within a repeated eigenspace they can still act by arbitrary unitaries.
 
 If two rows have equal sums, they are equal entry by entry, since they are comparable coordinatewise. The same holds for columns. Thus $T_0$ is scalar on each product of an equal-row and an equal-column subspace. It is fixed by all of $R$, including the blocks associated with zero marginal eigenvalues. This proves the equivalence of assertions 2 and 3. Assertion 3 implies 4.
 
@@ -163,6 +271,13 @@ In a decreasing eigenbasis of $H$ let $d_l$ be the diagonal entries of $P_k$. Th
 \]
 At each drop of $\gamma$ the score difference is strictly positive. Equality forces $d_l=1$ for $l\le k$ and $d_l=0$ otherwise. Thus the spectral projections at all drops agree. Taking their differences gives $H=T_0$, also immediate for a constant spectrum. This proves assertion 1 implies 2.
 
+\paragraph{Details of the equality case.}
+Put $d=pq$. The summation by parts uses the first identity below, and the estimate at a drop uses the second:
+\[
+ S=s_d I+\sum_{k<d}(s_k-s_{k+1})P_k,\qquad
+ \sum_{l\le k}(1-d_l)=\sum_{l>k}d_l .
+\]
+The term with $I$ drops out by equality of the traces. On the first $k$ positions replace $\gamma_l$ by its lower bound $\gamma_k$, and on the rest by its upper bound $\gamma_{k+1}$. At a strict drop the preceding nonnegative sum forces the entire mass on the right to vanish. For a unit eigenvector $v_l$, $d_l=\|P_kv_l\|^2$, so values zero and one put $v_l$ in the kernel and range respectively. This recovers whole eigenspaces without having to distinguish eigenvectors within a tie.
 \input{deformation}
 \input{stretching}
 \input{example}

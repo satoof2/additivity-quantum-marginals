@@ -1,0 +1,107 @@
+\section{伸長と六つの同値条件}\label{sec:kr}
+第\ref{sec:boxes}節の整数の場合に戻る。同じ整数 $d$ の分割に対して
+\[
+ g(\lambda,\mu,\nu)=
+ \dim\big([\lambda]\otimes[\mu]\otimes[\nu]\big)^{\mathfrak S_d},
+ \qquad g_m=g(m\gamma,mE,mF),
+\]
+と書く。角括弧は複素 Specht 加群を表し、整数倍は各部分をその倍率で拡大する。有界性を独立した条件として掲げ、幾何学的還元をどこで使うかを明確にする。
+
+\paragraph{重複度の二つの見方。}
+対称群による定義では、三つの因子に同一の置換を作用させたときに固定されるベクトルの空間の次元を数える。一般線形群では同じ整数が、大域的な表現の中に局所的な表現が何回含まれるかを表す。まず二値配列を扱うために外積に現れる形を使い、次に部分トレースを扱うために制限重複度としての形を使う。
+\begin{theorem}\label{six}
+$X$ を三次元の箱の空でない下方閉集合とし、高さ方向を一軸選ぶ。次の条件は同値である。
+\begin{enumerate}
+\item[\textbf{A}] 占有セルと空セルが三座標の得点の和で厳密に分離される。
+\item[\textbf{R}] $X$ と同じラベル付き三平面和を持つ $[0,1]$ 配列は $X$ に限る。
+\item[\textbf{U}] 全整数 $m\ge1$ で、高さ方向に複製した配列が式 \eqref{rep} の平面和を持つ唯一の二値配列である。
+\item[\textbf{K}] すべての $m\ge1$ で $g_m=1$ である。
+\item[\textbf{B}] $\sup_{m\ge1}g_m<\infty$ である。
+\item[\textbf{Q}] 全体と両周辺のスペクトルが $(\gamma,E,F)/N$ となる二体系の全状態を局所ユニタリ同値で割った空間は一点である。
+\end{enumerate}
+各条件の真偽は高さ方向の選び方によらない。
+\end{theorem}
+
+\begin{proof}
+補題\ref{threshold}と命題\ref{classical}により古典側の三条件は同値である。以下の含意を完成させる。
+\[
+ \mathbf A\iff\mathbf R\iff\mathbf U
+ \ \Longrightarrow\ \mathbf K\ \Longrightarrow\ \mathbf B
+ \ \Longrightarrow\ \mathbf Q\ \Longrightarrow\ \mathbf A.
+\]
+
+\paragraph{層の複製と最高重みベクトル。}
+$V=\C^p$、$W=\C^q$、$Z=\C^{mh}$ とする。
+$\bigwedge^{mN}(V\otimes W\otimes Z)$ の標準外積基底は占有セルが $mN$ 個の二値配列に対応する。対角トーラスの重みは三方向の平面和である。複製した下方閉集合に対応する外積ベクトルは、各因子の上昇作用素で消える。どの添字を小さくしても、すでに存在する外積因子と重複するからである。従ってこれは非零の最高重みベクトルで、重みは
+$(mE,mF,(m\gamma)')$ である。
+
+詳しくは $v_{ijk}=e_i\otimes f_j\otimes l_k$ と書き、二値配列の支持を $B$ とする。外積の符号を決めるため辞書順を固定する。対角成分が $x_i,y_j,z_k$ のトーラスは、この基底ベクトルに次のスカラーで作用する。
+\[
+ \bigwedge_{(i,j,k)\in B}v_{ijk}
+ \quad\longmapsto\quad
+ \left(\prod_{i} x_i^{E_i(B)}\prod_j y_j^{F_j(B)}
+ \prod_k z_k^{D_k(B)}\right)
+ \bigwedge_{(i,j,k)\in B}v_{ijk}.
+\]
+指数は各添字の出現回数である。一方、基本的な上昇作用素は、添字を小さくできる各因子への作用を足したものとなる。複製した下方閉集合では各項がそれぞれ同じ外積因子を二つ含み、零になる。この議論は指定した復元解にだけ使う。同じ重みの他の二値配列が最高重みベクトルを与えるとは限らない。
+
+\paragraph{符号表現を取り出す。}
+$d=mN$ と書く。空間 $V$ の Schur--Weyl 分解は
+\[
+ V^{\otimes d}\cong\bigoplus_{\lambda\vdash d,\ \ell(\lambda)\le\dim V}
+ S_\lambda V\otimes[\lambda].
+\]
+$S_\lambda V$ は最高重み $\lambda$ の既約多項式表現である。$(V\otimes W\otimes Z)^{\otimes d}$ を三因子別にまとめ直し、それぞれに分解を適用する。$d$ 箇所を交代化すると対称群の対角作用の符号成分が残る。これが外積と、分割を一つだけ共役する操作の由来である。
+指定した重みの最高重み空間の次元は $g_m$ に等しい。実際、同時置換の符号成分での重複度は
+\[
+ \dim\Hom_{\mathfrak S_{mN}}
+ \big(\mathrm{sgn},[mE]\otimes[mF]\otimes[(m\gamma)']\big)
+ =g_m ,
+\]
+となる。最後の Specht 加群に符号表現をテンソルすると分割が共役されるためである。一意性を仮定せず、全倍率で $g_m\ge1$ が従う。\textbf{U} の下ではトーラス重み空間全体が一次元だから、その中の最高重み部分空間も一次元となる。これで \textbf{K}、従って \textbf{B} が得られる。
+
+ラベル付き復元解数を $b_m$ と書くと次元の比較は次のようになる。
+\[
+ 1\le g_m\le b_m .
+\]
+下界には下方閉性を使う。上界に使うのは最高重み空間が対応する重み空間に含まれることだけである。$g_1=1$ から \textbf{K} が従うわけではない。
+\paragraph{有界性から一意性が従う理由。}
+テンソル積による準同型 $\rho:\U(p)\times\U(q)\to\U(pq)$ を使う。分岐重複度について
+\begin{equation}\label{branch}
+ \dim\Hom_{\U(p)\times\U(q)}
+ \big(S_{mE}V\otimes S_{mF}W,\ S_{m\gamma}(V\otimes W)\big)=g_m
+\end{equation}
+が成り立つ。これは $V^{\otimes mN}\otimes W^{\otimes mN}$ 上で同時置換に関する $[m\gamma]$ 型の成分を取ることで分かる。$S_\lambda$ は Schur 関手である。
+
+実際、$V,W$ をまとめる前と後で先の分解を用いると
+\begin{align*}
+ S_{m\gamma}(V\otimes W)
+ &\cong\Hom_{\mathfrak S_d}([m\gamma],V^{\otimes d}\otimes W^{\otimes d})\\
+ &\cong\bigoplus_{\lambda,\nu\vdash d}
+ (S_\lambda V\otimes S_\nu W)\otimes
+ \Hom_{\mathfrak S_d}([m\gamma],[\lambda]\otimes[\nu]).
+\end{align*}
+第二行では分割の長さ制限を省略している。$\lambda=mE,\nu=mF$ の項を取り、Specht 加群の自己双対性を使う。今回は符号を掛けずに同じ $g_m$ が得られる。
+余随伴空間をトレースの対でエルミート行列と同一視する。無限小作用の双対が二つの部分トレースであることは次の等式から分かる。
+\[
+ \tr\big(H(S\otimes I+I\otimes T)\big)
+ =\tr((\Tr_2 H)S)+\tr((\Tr_1 H)T).
+\]
+大きい群の軌道はスペクトルが $\gamma$ の行列全体である。像が $(E,F)$ の軌道に入ることを要求し、小さい群で割った空間が、共通の定数 $N$ で割る前の $\M(A)$ に一致する。
+
+具体的に $G=\U(p)\times\U(q)$、大きい軌道を $\mathcal O_\gamma$、$\mu=(\diag E,\diag F)$ と置く。エルミート行列 $H$ と歪エルミート行列 $K$ の対として $-i\tr(HK)$ を用いる。分岐の判定に現れる還元は
+\[
+ (\mathcal O_\gamma\cap\PP^{-1}(G\mu))/G
+ \ \cong\ (\mathcal O_\gamma\cap\PP^{-1}(\mu))/G_\mu
+ \ \cong\ \M(A).
+\]
+中央の式は行列そのものを、左の式はスペクトルを固定している。この同一視は第\ref{sec:states}節の切り口の議論に等しい。標準対角解は幾何学的な解集合が空でないことを保証する。重複度の非消滅は別の仮定であり、先の外積による証明で確保した。
+Paradan \cite[命題2.3]{paradan} は恒等的に零ではない伸長分岐重複度列の有界性と、一点からなる還元空間を同値としている。両群は連結コンパクトで、重みは優整重みである。非消滅はすでに示した。準同型の核が中心に含まれていても適用でき、作用の自由性も固有値がすべて相異なることも要らない。従って \textbf{Q} となる。定理\ref{quantum}と補題\ref{threshold}より \textbf{A} が従う。
+
+最後に、厳密分離は三軸について対称である。高さの各選択で同値性を適用すると最後の主張を得る。各倍率の係数が軸によらず等しいことや、三つの商空間が同相であることまでは主張しない。
+\end{proof}
+
+\begin{cor}\label{converse}
+非零の平面分割 $A$ の行和と列和を $E,F$、成分降順列を $\gamma$ とする。$A$ が非加法的なら、列 $g(m\gamma,mE,mF)$ は非有界である。
+\end{cor}
+この主張は全倍率についてのもので、初めて $g_m>1$ になる $m$ の上界を与えない。加法性から重複度1への方向は、対応する極小性と一意性を用いて Vallejo \cite[定理3.5、6.4]{vallejo} からも従う。

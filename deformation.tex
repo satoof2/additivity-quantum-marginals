@@ -1,6 +1,17 @@
 \section{From a failed comparison to exact deformations}\label{sec:deform}
 We prove the contrapositive of assertion 4 implies 1. The construction has two steps. A balance relation cancels the leading variation of the marginal diagonals. A symmetry then confines the error at every order to a space on which we can solve for corrections.
 
+\subsection{The effect of rotating two basis vectors}
+Before treating a collection of comparisons, consider two positions $u=(i,j)$ and $v=(k,l)$ with $A_u>A_v$. On their span rotate the eigenvector for $A_u$ to $\cos t\,|u\rangle+e^{i\theta}\sin t\,|v\rangle$, leaving the orthogonal complement unchanged. If $\delta=A_u-A_v$, the resulting block in the original basis is
+\[
+ \begin{pmatrix}
+ A_u-\delta\sin^2 t & \delta e^{-i\theta}\sin t\cos t\\
+ \delta e^{i\theta}\sin t\cos t & A_v+\delta\sin^2 t
+ \end{pmatrix}.
+\]
+When $i\ne k$ and $j\ne l$, the two off-diagonal entries disappear under both partial traces. The diagonal changes transfer the same mass $\delta\sin^2t$ from row $i$ to row $k$ and from column $j$ to column $l$. The leading change is quadratic. This explains why a linearization of the diagonal equations at the original matrix gives no test for the desired motion.
+
+We need several such transfers to balance each row and column. If the pairs are disjoint, rotations can be performed independently. Shared endpoints create additional matrix entries. The two corrections below handle precisely this interaction.
 \subsection{Removing redundant comparisons}
 Replace each class of identical rows by one representative, and do the same for columns. Call the resulting array $C$ of size $a\times b$. Distinct rows remain distinct since a representative of any distinguishing column remains, and conversely for columns. Restricting scores or copying them back shows that $C$ and $A$ are additive simultaneously.
 
@@ -19,6 +30,7 @@ If $C$ is nonadditive, there is a nonempty set $I$ of strict comparisons changin
 \begin{proof}
 Nonadditivity puts zero in the convex hull of the comparison vectors by strict separation. As in Proposition~\ref{classical}, a minimal-support convex representation has rational coefficients. Clear denominators. Among all nonempty balanced multisets of comparisons choose one of minimum total size, counting repetitions.
 
+The coefficient of $e_i$ in the sum is the number of arrows ending in row $i$ minus the number starting there, counted with repetitions. An arrow staying in row $i$ contributes to both counts. The same interpretation holds for columns.
 Suppose $(i,j)\to(k,j)$ occurs. Then $i<k$ by monotonicity. Row balance provides another comparison $u\to(i,l)$. Replace these two comparisons by $u\to(k,l)$. The new comparison is strict since $C_u>C_{il}\ge C_{kl}$, and
 \[
  h_{kl}-h_u=(h_{il}-h_u)+(h_{kj}-h_{ij}).
@@ -26,6 +38,7 @@ Suppose $(i,j)\to(k,j)$ occurs. Then $i<k$ by monotonicity. Row balance provides
 The multiset stays nonempty and balanced but gets shorter. The same argument after transposition excludes comparisons in a single row. Group repeated comparisons to obtain \eqref{relation}.
 \end{proof}
 
+The shortening step is needed because the balance equation alone allows arrows that change only one index. Their rotations would immediately create a first-order off-diagonal entry in a marginal. After shortening, the main rotation variables will avoid every such entry.
 \subsection{Correcting off-diagonal entries}
 Work on $\C^a\otimes\C^b$ with $T=\diag(C_u)$, using $\PP$ for the corresponding partial traces. We do not renormalize after deleting repetitions. Let
 \[
@@ -44,6 +57,12 @@ Let $H=e^KTe^{-K}$. Write $\Phi$ for the strict lower triangles of its two margi
 \]
 Each auxiliary position contributes to exactly one of the sums, and a main position contributes to neither. Thus $D_{b'}\Phi$ is diagonal with strictly positive entries, each counted twice in real coordinates, while $D_z\Phi=0$. Since $\Phi(0,0)=0$, the real analytic implicit function theorem gives a unique small solution $b'=B(z)$ with $B(0)=0$ and $DB(0)=0$. In particular $B(z)=O(\|z\|^2)$. Conjugating all entries preserves the equations, so real $z$ gives real $B(z)$. In what follows $H(z)$ and $K(z)$ incorporate this correction.
 
+To spell out the dimensions, put $s_0=\binom a2+\binom b2$. Both $b'$ and $\Phi$ have $s_0$ complex coordinates. The map depends on conjugates, so the Jacobian is taken on $\R^{2s_0}$. For example, in the first marginal the derivative in the chosen row variable is
+\[
+ d(\Tr_2 H)_{ki}=\sum_{j'}(C_{ij'}-C_{kj'})\,dK_{kj',ij'}
+ =(C_{ij}-C_{kj})\,db'_{ik}.
+\]
+The upper triangles vanish automatically by Hermitian symmetry. Differentiating $\Phi(z,B(z))=0$ gives $DB(0)=-(D_{b'}\Phi)^{-1}D_z\Phi=0$. This quadratic smallness prevents the auxiliary entries from changing the leading mass transfers.
 \subsection{Why the diagonal error lies in the right space}
 Let $G(z)$ concatenate the diagonals of $\PP(H(z)-T)$. We claim
 \begin{equation}\label{exactL}
@@ -51,6 +70,11 @@ Let $G(z)$ concatenate the diagonals of $\PP(H(z)-T)$. We claim
 \end{equation}
 For $d\in\R^a\oplus\R^b$, write $S_d=\diag(d\cdot h_u)$ and $U_d=\exp(iS_d)$. This is a product of local phase matrices. Conjugation sends $z_\alpha$ to $e^{i d\cdot w_\alpha}z_\alpha$, preserving the pattern of chosen positions. It preserves $\Phi=0$ by covariance of partial trace. Choose balls centered at zero within the uniqueness neighborhoods of the implicit function theorem and shrink the first until $B$ takes values in the second. The balls are invariant under all phases. Consequently uniqueness gives equivariance of $B$ under this action.
 
+More explicitly, let $d\cdot z$ denote the phase action on the main entries and use the same convention on auxiliary entries. Both $B(d\cdot z)$ and $d\cdot B(z)$ solve the lower-triangle equations for $d\cdot z$ in the same ball. Thus
+\[
+ B(d\cdot z)=d\cdot B(z),\qquad
+ K(d\cdot z)=U_d K(z)U_d^* .
+\]
 For $d\perp L$ all $U_{\tau d}$ fix the main variables. They therefore fix $K(z)$ as well. Differentiation at $\tau=0$ gives $[S_d,K]=0$, so
 \[
  d\cdot G(z)=\tr S_d(H-T)
@@ -60,6 +84,13 @@ This proves \eqref{exactL}. Without this identity, cancellation of second-order 
 
 \subsection{Solving the diagonal equations}
 The first commutator $[K,T]$ has zero diagonal. At second order we have
+\begin{align*}
+ e^KTe^{-K}&=T+[K,T]+\tfrac12[K,[K,T]]+O(\|K\|^3),\\
+ [K,[K,T]]_{vv}
+ &=\sum_u\big(K_{vu}[K,T]_{uv}-[K,T]_{vu}K_{uv}\big)\\
+ &=2\sum_u(C_v-C_u)K_{vu}K_{uv}.
+\end{align*}
+Since $K_{uv}=-\overline{K_{vu}}$, this gives
 \[
  \tfrac12[K,[K,T]]_{vv}=\sum_u(C_u-C_v)|K_{vu}|^2 .
 \]
@@ -77,6 +108,11 @@ By \eqref{exactL} and \eqref{expansion}, the rescaled equation extends analytica
 \]
 Choose $J\subset I$ whose vectors form a basis of $L$ and put $P=I\setminus J$. Keep $s_P=c_P$. The derivative with respect to $s_J$ at $(0,c,\xi)$ is the isomorphism $W_J:\R^J\to L$ with columns $w_\alpha$. The value there vanishes by \eqref{relation}.
 
+The division by $t^2$ is legitimate because the Taylor series has no constant or linear term after substitution. In particular, at $t=0$ the equation for $s_J$ is the ordinary linear system
+\[
+ W_Js_J=-\sum_{\alpha\in P}c_\alpha w_\alpha.
+\]
+Its solution is $c_J$. Only the $r$ components along $L$ have to be prescribed, even though $G$ is written with $a+b$ entries. The identity \eqref{exactL} is what permits this reduction before applying the implicit function theorem.
 For uniformity over phases, write $y=s_J-c_J$. The equation becomes
 \[
  y=-tW_J^{-1}R_1(t,(c_J+y,c_P),\xi).
@@ -95,6 +131,7 @@ Let $V_1,V_2$ embed the representative coordinate spaces isometrically into the 
 \]
 The other partial trace satisfies the corresponding identity. Thus we are in the original fixed-marginal slice, with the original normalization $N$. The real arc leaves the orbit of $T_0$ immediately because the residual group $R$ fixes $T_0$. This already proves that isolation implies additivity.
 
+The trace identity follows first for $Y=Y_1\otimes Y_2$ by $\tr(V_2Y_2V_2^*)=\tr(Y_2V_2^*V_2)=\tr Y_2$, then by linearity. Only the \emph{difference} from the diagonal matrix is inserted. Replicating the deformed entries over a whole class would in general change their marginal contributions.
 \subsection{Recovering phases from an orbit}
 To obtain a disk we must also distinguish different deformations from one another. For the spectral projections $\Pi_\lambda$ of $T_0$ define
 \[
@@ -106,6 +143,12 @@ On the skew-Hermitian space $\mathcal O(K)=K$, the map
 \]
 takes values in the analogous Hermitian space. Its derivative at zero sends the $(\lambda,\mu)$ block to $(\mu-\lambda)K_{\lambda\mu}$ for $\lambda\ne\mu$, an isomorphism of real spaces. It is injective on a small Hilbert--Schmidt ball by the inverse function theorem. All chosen positions connect different heights. The group $R$ preserves this ball and commutes with every $\Pi_\lambda$. Thus if two constructed states are conjugate by $g\in R$, their small generators are conjugate by the same $g$.
 
+In detail, denote this map by $F$. It deletes precisely the equal-eigenvalue blocks, where the commutator derivative would vanish. If the two outputs are conjugate, then
+\[
+ F(K'_0)=gF(K_0)g^*=F(gK_0g^*)\quad\Longrightarrow\quad
+ K'_0=gK_0g^* .
+\]
+Both arguments of $F$ are in the same injectivity ball. This is why injectivity of the matrix exponential alone would not suffice. It is the generator of the conjugated state that has to be recovered.
 For a representative pair $u=(i,j)$ let $P_u$ project onto the product of its row class and column class. These projections commute with $R$ even when finer than the spectral projections of $T_0$. For each main comparison $\alpha:u\to v$ and $t>0$,
 \[
  P_vK_0P_u=z_\alpha\,|v_*\rangle\langle u_*|\ne0 ,
@@ -116,9 +159,11 @@ where the stars denote the chosen product basis vectors. No auxiliary entry chan
 \]
 for some $d$. We require no diagonality on the unused lines.
 
+For example, the projection onto a representative product line is $|i_*\rangle\langle i_*|\otimes|j_*\rangle\langle j_*|$. Its two partial traces recover the individual rank-one projections. If a row occurs in several comparisons, the same local unitary acts on that row line in each occurrence, so its phase cannot be chosen independently for each arrow.
 \subsection{A radial and an angular invariant}
 Choose $\alpha_0\in P$, possible by \eqref{relation}. Express $w_{\alpha_0}$ in the basis $W_J$ over $\mathbb Q$ and clear denominators. Dividing by the greatest common divisor gives a primitive integer relation $\sum_\alpha n_\alpha w_\alpha=0$ supported on $J\cup\{\alpha_0\}$ with $n_{\alpha_0}\ne0$. Choose integers $k_\alpha$ with $\sum n_\alpha k_\alpha=1$ and take $\xi_\alpha=e^{ik_\alpha\theta}$.
 
+Varying the phase of just $\alpha_0$ would give $e^{in_{\alpha_0}\theta}$ and could identify several angles. Bézout's identity distributes the variation across the comparisons. Under a change of local phases the product below acquires the factor $\exp(i d\cdot\sum_\alpha n_\alpha w_\alpha)=1$.
 For $t>0$ the following quantities are unchanged under any identification of two members of the family by local unitaries:
 \[
  |z_{\alpha_0}|\sqrt{\delta_{\alpha_0}/c_{\alpha_0}}=t,\qquad

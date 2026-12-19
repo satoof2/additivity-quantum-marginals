@@ -2,7 +2,7 @@
 
 from fractions import Fraction
 from itertools import product
-from math import prod
+from math import comb, prod
 
 TABLE = ["55544", "55533", "33110", "21110", "21000"]
 WEIGHTS = [(16, 14, 4, 2, 0), (11, 9, 4, 2, 0), (-4, -11, -13, -16, -18)]
@@ -125,6 +125,59 @@ def quantum(axis, delta, totals):
     print("  blocks", *labels, "spectrum and both partial traces OK")
 
 
+def transfer_check(axis, delta):
+    """Check all five projector blocks and the kernel used in the sphere proof."""
+    b, c = [a for a in AXES if a != axis]
+    arrows = []
+    seen = set()
+    for k in SIDE:
+        points = [p for p in delta if p[axis] == k]
+        src, = [p for p in points if occupied(p)]
+        assert len({p[b] for p in points}) == len(points)
+        assert len({p[c] for p in points}) == len(points)
+        for p in points:
+            assert (p[b], p[c]) not in seen
+            seen.add((p[b], p[c]))
+            if p != src:
+                arrows.append(((src[b], src[c]), (p[b], p[c])))
+    matrix = [[int(v[i] == j) - int(u[i] == j) for u, v in arrows]
+              for i in (0, 1) for j in SIDE]
+    assert len(arrows) == 6 and rank(matrix) == 5
+    assert all(sum(row) == 0 for row in matrix)
+    if axis == 2:
+        assert [(label(u), label(v)) for u, v in arrows] == [
+            ("44", "35"), ("44", "53"), ("51", "42"),
+            ("32", "41"), ("15", "24"), ("23", "14")]
+    print("  disjoint blocks", len(seen), "positions, transfer rank 5")
+
+
+def count_labeled(delta, axis, m):
+    """Count ordered copies by grouped enumeration on the boundary."""
+    layer_options = []
+    for k in SIDE:
+        group = [p for p in delta if p[axis] == k]
+        assert sum(occupied(p) for p in group) == 1
+        layer_options.append([[int(p[a] == i) - int(src[a] == i)
+                               for a in AXES if a != axis for i in SIDE]
+                              for p in group
+                              for src in group if occupied(src)])
+    # Each labeled copy selects one position in each of the five groups.
+    # Enumerate the totals per layer before combining layers.
+    distributions = []
+    for choices in layer_options:
+        totals = {}
+        for selected in product(choices, repeat=m):
+            change = tuple(map(sum, zip(*selected)))
+            totals[change] = totals.get(change, 0) + 1
+        distributions.append(totals)
+    count = 0
+    for selection in product(*(d.items() for d in distributions)):
+        changes, weights = zip(*selection)
+        if all(sum(column) == 0 for column in zip(*changes)):
+            count += prod(weights)
+    return count
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run without -O to enable assertions.")
@@ -153,6 +206,12 @@ def main():
         assert counts == [1, 32]
         print("height", "xyz"[axis], "labeled double reconstructions", sum(counts))
         quantum(axis, delta, totals)
+        transfer_check(axis, delta)
+        for m in range(1, 5):
+            value = count_labeled(delta, axis, m)
+            formula = sum(comb(m, j)**5 * comb(m-j, j) for j in range(m//2 + 1))
+            assert value == formula
+            print("  scale", m, "labeled arrays", value)
 
 
 if __name__ == "__main__":

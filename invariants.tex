@@ -10,6 +10,7 @@ The upper dominant integral weight $\widetilde\mu=\diag(A_{ij})$ projects to the
 \]
 the implication (a) to (c) of the cited theorem says that if all the multiplicities in \eqref{branch} equal one, each $H$-type has finite multiplicity in $\Sym(W_0^*)$ across all degrees. In particular its invariant subspace must be finite dimensional.
 
+In the argument below only the trivial type is used. The direct sum over degrees is essential. Each homogeneous piece is already finite dimensional. What the criterion rules out is a nonzero invariant in every positive multiple of some degree.
 \subsection{A quotient carrying the comparisons}
 Use the representative table $C$ from Lemma~\ref{balance}. Denote the spaces of the original row and column classes by $V_i$ and $U_j$, respectively, and set $L_{ij}=V_i\otimes U_j$. Equality of sums is equivalent to equality of rows or columns, as proved in Section~\ref{sec:states}. Thus
 \[
@@ -19,6 +20,11 @@ Use the representative table $C$ from Lemma~\ref{balance}. Denote the spaces of 
 \]
 In particular the image of $H$ fixes $\widetilde\mu$ and every summand is $H$-stable. Let $Z$ be the sum of the summands with $i\ne k$ and $j\ne l$. The differential $X\otimes I+I\otimes Y$ has zero projection onto $Z$, as each term preserves one class. We obtain an equivariant surjection $W_0\to Z$. We have retained the original multiplicities of all row and column classes.
 
+At the level of entries, the two terms of the differential have the form
+\[
+ (X\otimes I+I\otimes Y)_{ij,kl}=X_{ik}\delta_{jl}+\delta_{ik}Y_{jl}.
+\]
+If both classes differ, both delta symbols vanish for every choice of representatives. Thus every vector in $Z$ has a preimage, and changing a representative of a coset in $W_0$ does not affect the projection. We do not need to determine the kernel of this projection.
 \subsection{Contracting a balanced multiset}
 Assume nonadditivity and take the balanced multiset of Lemma~\ref{balance}. A comparison $(i,j)\to(k,l)$ selects the variable
 \[
@@ -26,6 +32,7 @@ Assume nonadditivity and take the balanced multiset of Lemma~\ref{balance}. A co
 \]
 The operator direction is from the lower height to the higher one. For every occurrence of the comparison take a copy of the same variable. In their tensor product every row class has as many vector slots as covector slots, and likewise for every column class. Pair these slots arbitrarily within each class and evaluate all pairings. This produces an $H$-invariant polynomial $P$ on $Z$.
 
+In fact, when $g_i$ acts on $V_i$ it acts by $v\mapsto g_iv$ and $\phi\mapsto\phi\circ g_i^{-1}$ on a matched vector and covector. Their evaluation is unchanged. This proves invariance under each full unitary block, including blocks of dimension greater than one. Merely checking diagonal phase cancellation would not give that conclusion.
 It is important that repeating a variable does not annihilate the polynomial. Choose $v_i\in V_i$, $\phi_i\in V_i^*$ and $u_j\in U_j$, $\psi_j\in U_j^*$ with $\phi_i(v_i)=\psi_j(u_j)=1$. At
 \[
  T_{ij,kl}=v_i\otimes u_j\otimes\phi_k\otimes\psi_l

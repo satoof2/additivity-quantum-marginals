@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\input{fonts}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{193652}
+\definecolor{sea}{HTML}{00665B}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={離散トモグラフィーと量子周辺問題における加法性と一意性}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}加法性と一意性}
+\fancyhead[R]{\small\sffamily\color{sea}離散トモグラフィーと量子周辺問題}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{cor}[theorem]{系}
+\newtheorem{prop}[theorem]{命題}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\U}{\mathrm U}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}離散トモグラフィーと量子周辺問題における\\[4pt]
+加法性と一意性\par}
+\medskip
+{\sffamily\color{sea}研究草稿・日本語版}
+\end{center}
+
+\begin{abstract}
+行・列の両方向に広義単調減少する非負実数の長方形配列 $A\ne0$ を考える。全成分の総和で規格化した上で、二体系の全体の固有値を $A$ の成分で、二つの周辺状態の固有値を行和と列和で指定する。局所ユニタリ同値で割った解空間が一点になるための必要十分条件は、成分間の厳密な大小関係を行と列の得点の和で実現できることである。この条件が破れる場合、標準対角状態の軌道の任意の近傍に、同軌道を中心とする閉円板を埋め込める。固有値の重複や零成分も許す。整数の高さについては、この二分法を層の複製後の一意性、実数値での復元の一意性、伸長 Kronecker 係数の有界性に結び付ける。古典的な例の11セルに注目し、実数解の線分から量子状態の軌道がなす球面を復元する。
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\bigskip
+\noindent{\sffamily\bfseries\color{ink}証明の読み方}\par
+第\ref{sec:states}〜\ref{sec:disk}節の量子側の証明は行列解析と陰関数定理を使う。第\ref{sec:kr}節では Paradan の分岐定理によって重複度に結び付ける。付録\ref{sec:alternative}では整数の場合の逆方向を不変式論から別に証明する。
+\par\bigskip
+\noindent{\sffamily\bfseries\color{ink}主な記号}\par
+\smallskip
+\noindent\begin{tabular}{@{}lp{.78\linewidth}@{}}\toprule
+$X,A,N$ & 二値配列、柱高表、高さの総和\\
+$E,F,D$ & 行和、列和、各水平層の占有セル数\\
+$\gamma=D'$ & 零を含む柱高の降順列\\
+$\mathcal F_X$ & 同じ平面和を持つ実数値の復元解の集合\\
+$\M(A),o$ & 局所ユニタリ商とその中の標準対角状態の軌道\\
+$b_m,g_m$ & ラベル付き復元解数と伸長重複度\\
+\bottomrule\end{tabular}
+\clearpage
+
+\section{はじめに}
+三方向の平面和から二値配列を一意に復元できても、各セルに実数値を許すと復元解が線分をなすことがある。配列の柱の高さから作る量子状態に、この違いはどう現れるか。答えは、占有セルと空セルを座標ごとの得点の和で厳密に分離できるかどうかで決まる。
+
+二体系には全体の状態と二つの部分トレースに由来する三つのスペクトルがある。それらを指定しても二つの局所基底を変換する自由が残る。量子側の一意性はこの自由を除いて考える。柱高表からは積基底で対角な標準解が得られる。本稿の問いは、この一つの軌道で全解が尽くされるのはいつか、というものである。
+
+\paragraph{厳密な比較の役割。}
+実数の表 $A$ に対して、次を満たす実数の得点 $x_i,y_j$ が存在するとき、$A$ は加法的であるという。
+\begin{equation}\label{comparison}
+ A_{ij}>A_{kl}\quad\Longrightarrow\quad x_i+y_j>x_k+y_l .
+\end{equation}
+高さが同じなら得点には条件がない。高さ自体が得点の和に等しい必要もない。有限の表では線形計画の実行可能性で判定できる。得点を一斉に拡大すれば、式 \eqref{comparison} に現れるすべての厳密な得点差を1以上にできるからである。
+
+\paragraph{主な結果。}
+定理\ref{quantum}では加法性が、標準対角状態の軌道の孤立性とも、大域的な一意性とも同値であることを示す。加法性が破れるとき、釣り合った比較の集まりから歪エルミート行列の成分を定める。指数写像を使って全体の固有値を保ち、係数を補正して両周辺行列も厳密に保つ。釣合い関係に由来する位相が局所ユニタリ変換の後も残り、円板の角度座標を与える。
+
+高さが整数の場合、定理\ref{six}は六つの判定条件を結ぶ。特に、この表から作る Kronecker 係数が全伸長で1なら、表は加法的である。この逆命題の対象は平面分割から得られる三つ組に限られ、一般の安定な三つ組の分類は扱わない。
+
+\paragraph{先行研究との関係。}
+Kemperman \cite[定理4.50、注意4.51]{kemperman} は、一般の写像族を許す有限台の設定で、強い一意性を分離条件によって特徴付けた。Vallejo \cite[定理3.4、3.5、3.8、6.4]{vallejo} は二値一意性、極小性、成分の多重集合を固定した一意性、整数倍での条件と加法性を結び付けた。Vallejo の安定性定理と Manivel の加法盤の研究 \cite{manivel} は、加法性から安定な重複度への方向を与える。
+
+周辺スペクトルと表現論の関係については \cite{klyachko,cm} を参照されたい。Paradan \cite[命題2.3]{paradan} は、恒等的に零ではない伸長重複度列の有界性と還元空間が一点になることを結び付けた。これを用いて有界性から量子的一意性に進む。古典側も、どの倍率で何を要求するかが分かるよう証明を記す。本稿で特に詳しく扱うのは、行や列の重複を許したまま、非加法性から量子状態の異なる軌道を構成する段階である。
+
+\subsection{同じデータに対する三つの問い}
+数える対象を区別しておこう。復元解はラベルの付いた配列であり、量子解は行列の軌道である。Kronecker 係数はベクトル空間の次元である。同じ倍率でも、これらの数は一致するとは限らない。
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+体積60の例（第\ref{sec:example}節） & $m=1$ & $m=2$\\\midrule
+ラベル付き二値復元解 & 1 & 33\\
+複製を足した集計配列 & 1 & 2\\
+Kronecker 係数 & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+この例では元の倍率のデータに対応する量子解空間にすでに円板が含まれる。第\ref{sec:example}節ではその行列成分を具体的に示す。定理\ref{six}で全倍率を要求する理由がここにある。
+
+\section{箱、平面和、柱高表}\label{sec:boxes}
+$[p]=\{1,\ldots,p\}$ と書く。$[p]\times[q]\times[h]$ の空でない下方閉集合の指示配列を $X$ とする。下方閉とは、占有セルの各座標を小さくするかそのままにして得られるセルがすべて占有されていることをいう。第三軸を高さ方向とし、次のように置く。
+\[
+ A_{ij}=\sum_kX_{ijk},\quad E_i=\sum_{j,k}X_{ijk},\quad
+ F_j=\sum_{i,k}X_{ijk},\quad D_k=\sum_{i,j}X_{ijk}.
+\]
+$A$ は両方向に広義単調減少し、$X_{ijk}=\mathbf1_{\{k\le A_{ij}\}}$ である。$E,F,D$ は末尾の零を許せば $N=\sum_{i,j}A_{ij}$ の分割である。特に $E,F$ は $A$ の行和と列和に等しい。
+
+$A$ の $pq$ 個の成分を降順に並べた列 $\gamma$ は共役分割 $D'$ である。実際、$D_k$ は高さが $k$ 以上の柱の個数を数えている。量子側と表現論側の定式化ではこの共役操作が不可欠である。
+
+\subsection{小さな例で記号を確認する}
+平面和は一つの座標を固定して残る二座標について和を取る。二つの座標を固定して取る直線和は指定しない。次の表とその二枚の水平層を考える。
+\[
+ A=\begin{pmatrix}2&1\\1&0\end{pmatrix},\qquad
+ X_{\cdot\cdot1}=\begin{pmatrix}1&1\\1&0\end{pmatrix},\qquad
+ X_{\cdot\cdot2}=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+この例では $N=4$、$E=F=D=(3,1)$ である。規格化前の全体状態の四つの固有値は $(2,1,1,0)$ となる。各 $l=1,\ldots,4$ に対し、$D$ のうち $l$ 以上の項を数えて得られる。一般に次の二つの計数は互いに逆である。
+\[
+ D_k=\#\{l:\gamma_l\ge k\},\qquad
+ \gamma_l=\#\{k:D_k\ge l\}.
+\]
+得点を $x=y=(1,0)$ とすれば $x_i+y_j=A_{ij}$ となる。$z_k=1/2-k$ と置くと、得点和の正負で二枚の層を復元できる。次の補題には高さの順序だけが必要となる。
+\begin{lemma}\label{threshold}
+式 \eqref{comparison} は、得点和 $x_i+y_j+z_k$ が占有セルで正、空セルで負となる実数 $x_i,y_j,z_k$ が存在することと同値である。
+\end{lemma}
+\begin{proof}
+高さの異なる二本の柱を取り、高い側だけが占有する層で得点を比べる。差を取れば $z_k$ が消える。逆に各層 $k$ で、占有側の $x_i+y_j$ は空側のどの得点よりも高い。二群の間に $-z_k$ を取ればよい。満杯の層や空の層なら得点範囲の外に閾値を取る。
+\end{proof}
+
+\paragraph{二種類の拡大操作。}
+高さ方向の各層を $m$ 枚ずつ複製し、それぞれに番号を付けて隣り合わせに並べる。新しい柱高表は $mA$ となり、三方向の平面和は次のようになる。
+\begin{equation}\label{rep}
+ mE,\quad mF,\quad (m\gamma)'=
+ (\underbrace{D_1,\ldots,D_1}_{m},\ldots,
+  \underbrace{D_h,\ldots,D_h}_{m}).
+\end{equation}
+例えば $D=(3,1)$ を $m=2$ で複製すると $(3,3,1,1)$ となる。各成分を二倍にした列は $(6,2)$ であり、これとは異なる。比較対象は、複製後の配列とラベルごとの平面和が同じすべての二値配列とする。比較対象に下方閉性は課さない。
+
+\section{実数値での復元と層の複製}\label{sec:classical}
+この節では箱内の任意の二値配列 $X$ を許す。三方向の平面和を記録する線形写像を $T$ とする。セル $a=(i,j,k)$ に対応する列は、三つの直和成分の標準基底を用いて $b_a=e_i\oplus f_j\oplus l_k$ と書ける。許容される実数値配列の集合を次で定める。
+\[
+ \mathcal F_X=\{Y\in[0,1]^{pqh}:TY=TX\}.
+\]
+\begin{prop}\label{classical}
+占有セルと空セルを座標得点の和で厳密に分離できることと $\mathcal F_X=\{X\}$ は同値である。各 $m\ge1$ について、複製した二値配列が一意であるための必要十分条件は
+\[
+ \mathcal F_X\cap (m^{-1}\Z)^{pqh}=\{X\}.
+\]
+従って全倍率での一意性は厳密分離と同値である。また倍率を一つ固定しても、一意性の真偽は複製する軸によらない。
+\end{prop}
+\begin{proof}
+\textbf{第1段階　分離得点から一意性へ。}
+$\sigma_a=2X_a-1$ と置く。$s_a=d\cdot b_a$ が所要の符号を持つとき $Y\in\mathcal F_X$ に対して
+\[
+ 0=d\cdot T(X-Y)=\sum_a s_a(X_a-Y_a).
+\]
+占有セルでは両因子は非負、空セルでは両因子は非正である。得点は零にならないので、等号から全セルで $Y_a=X_a$ が従う。
+
+\textbf{第2段階　分離できないときの有理数解。}
+符号付きの列 $\sigma_ab_a$ の凸包を $C$ とする。原点に最も近い $C$ の点 $d$ が零でなければ、$d$ からどの頂点 $v$ に向かって動いてもノルムの二乗は減らない。微分すると
+\[
+ 0\le\left.\frac{d}{dt}\right|_{t=0^+}\|d+t(v-d)\|^2
+ =2d\cdot(v-d),\qquad d\cdot v\ge\|d\|^2>0.
+\]
+$d$ の三つのブロックが分離得点を与える。従って分離できないなら $c_a\ge0$、$\sum c_a=1$、$\sum c_a\sigma_ab_a=0$ となる係数がある。$Y_a=X_a-\sigma_ac_a$ と置く。各 $c_a$ は $[0,1]$ に入るので各成分の変化は許容範囲に収まり、すべての平面和を保ち、少なくとも一つの成分が変わる。
+
+共通分母を得るため、正の係数が最も少ない表示を取る。その支持上の拡大列 $(\sigma_ab_a,1)$ が従属なら、従属関係に沿って最初の係数が零になるまで動かし、支持を縮められる。従ってこれらの列は独立である。制限した方程式は整数係数で解が一意だから、消去法により有理数解が得られる。
+
+\textbf{第3段階　分母ごとの判定。}
+
+複製後の任意の復元解について、各層の $m$ 枚を平均する。得られた配列は $\mathcal F_X$ 内の指定の格子点である。平均が $X$ なら $[0,1]$ の両端が極点であるため、すべての複製の各成分が強制される。
+具体的には層 $k$ の第 $t$ コピーの位置 $(i,j)$ にあるビットを $B_{ijk,t}$ とすると、平均と三つの制約は
+\[
+ Y_{ijk}=\frac1m\sum_{t=1}^m B_{ijk,t},\qquad
+ \sum_{jk}Y_{ijk}=E_i,\quad
+ \sum_{ik}Y_{ijk}=F_j,\quad
+ \sum_{ij}Y_{ijk}=D_k .
+\]
+
+逆に、格子点 $Y$ が与えられたとする。各層 $k$ で位置 $(i,j)$ を $mY_{ijk}$ 回ずつ連続して列記し、順に $m$ 枚へ巡回配分する。同一位置の連続回数は高々 $m$ なので一枚に二回は現れない。列の全長は $mD_k$ であり、各コピーに丁度 $D_k$ 個が入る。他の二方向の平面和は全コピーを足すことで保たれる。異なる格子点は異なる二値配列を与える。第2段階で有理数解が得られたことから全倍率での結論が従う。格子点による記述は三軸について対称である。
+\end{proof}
+\paragraph{巡回配分の例。}
+$m=3$ とし、ある層の四つの位置で集計値が $(3,2,1,0)$ になったとする。列は $1,1,1,2,2,3$ であり、左から配ると次の行列が得られる。
+\[
+ \begin{array}{c|cccc|c}
+&1&2&3&4&\text{和}\\\hline
+ t=1&1&1&0&0&2\\
+ t=2&1&1&0&0&2\\
+ t=3&1&0&1&0&2\\\hline
+ \sum_t&3&2&1&0&6
+ \end{array}
+\]
+コピーを並べ替えると、集計値が同じで異なる二値配列を得ることがある。上の証明が示すのは、元の二値点についての一意性の同値である。二つの解集合の全単射は仮定していない。
+
+\section{量子側の解集合と標準対角状態の軌道}\label{sec:states}
+ここからは各方向に広義単調減少する任意の非負実数表 $A$ を考え、$N=\sum A_{ij}>0$ とする。行和と列和を $E,F$、全成分の降順列を $\gamma$ と書く。$\C^p\otimes\C^q$ 上で $u=(i,j)$ を添字とする積基底を使い、次のように置く。
+\[
+ T_0=\diag(A_{ij}),\qquad
+ \PP H=(\Tr_2 H,\Tr_1 H).
+\]
+$T_0$ は大きさ $pq$ の対角行列である。第\ref{sec:classical}節の平面和写像 $T$ は以後使わない。状態 $\rho$ を $H=N\rho$ として規格化前のスペクトルで扱い、次の空間を定める。
+\[
+ \M(A)=
+ \{H\succeq0:\spec H=\gamma,\quad
+ \spec(\Tr_2 H)=E,\ \spec(\Tr_1 H)=F\}
+/(\U(p)\times\U(q)).
+\]
+群は $U\otimes V$ による共役で作用し、空間には商位相を入れる。密度行列は $N$ で割って得られる。$T_0$ の軌道を $o$ と書く。
+
+\subsection{部分トレースが記録するもの}
+密度行列はトレース1の半正定値行列である。純粋状態も混合状態も許す。積基底のベクトルを $|ij\rangle$、成分を $H_{ij,kl}=\langle ij|H|kl\rangle$ と書く。部分トレースでは一方の因子で添字をそろえて足す。
+\begin{align*}
+ (\Tr_2 H)_{ik}&=\sum_{j=1}^q H_{ij,kj},&
+ (\Tr_1 H)_{jl}&=\sum_{i=1}^p H_{ij,il},\\
+ \Tr_2(|ij\rangle\langle kl|)&=\delta_{jl}|i\rangle\langle k|,&
+ \Tr_1(|ij\rangle\langle kl|)&=\delta_{ik}|j\rangle\langle l|.
+\end{align*}
+従って $H$ の対角成分は行和と列和を通して寄与する。両添字を変える非対角成分はどちらの部分トレースにも現れない。一方の添字だけを変える成分は一方の部分トレースだけに現れる。この違いを使い、変形を生む変数と誤差を補正する変数を選ぶ。
+
+第\ref{sec:boxes}節の小例では $T_0=\diag(2,1,1,0)$ で、両部分トレースは $\diag(3,1)$ となる。対角成分の行和と列和の指定に加えて、全体の固有値も固定する。二つの固有ベクトルを回転させると、固有値を変えずに対角成分を変化させられる。
+\begin{theorem}[量子解空間の二分法]\label{quantum}
+次の四条件は同値である。
+\begin{enumerate}
+\item $A$ は加法的である。
+\item スペクトルが $\gamma$ で $\PP H=\PP T_0$ となるエルミート行列は $T_0$ に限る。
+\item $\M(A)$ は一点である。
+\item $o$ は $\M(A)$ の孤立点である。
+\end{enumerate}
+非加法的な場合、$o$ の任意の近傍に $o$ を中心とする二次元閉円板を埋め込める。さらに、両周辺行列を固定したまま $T_0$ を通る非定数の実対称行列の実解析的な弧が存在する。
+\end{theorem}
+
+\subsection{量子状態から実数値配列に戻る}\label{sec:projectors}
+高さが整数のときは第\ref{sec:classical}節の実数値配列に直接戻ることができる。$\PP H=\PP T_0$ を満たす $H$ を取る。各水準 $k=1,\ldots,h$ に対し、$H$ の固有値が $k$ 以上の空間へのスペクトル射影を $Q_k$ とする。正規直交固有基底 $(v_l)$ を使って次のように置く。
+\begin{equation}\label{level}
+ Y_{ijk}=\langle ij|Q_k|ij\rangle
+       =\sum_{l:\gamma_l\ge k}|\langle ij|v_l\rangle|^2.
+\end{equation}
+各値は $[0,1]$ に入り、重複固有空間の中での基底の選択によらない。$\gamma_l$ は $h$ 以下の非負整数なので、$v_l$ はちょうど $\gamma_l$ 個の射影の像に入る。従って
+\[
+ H=\sum_{k=1}^h Q_k,\qquad
+ \sum_{ij}Y_{ijk}=\tr Q_k=D_k,\qquad
+ \sum_kY_{ijk}=H_{ij,ij}.
+\]
+最後の式を $j$ または $i$ について足すと、周辺行列の条件から $E_i$ または $F_j$ が得られる。こうして三方向のラベル付き平面和をすべて保った $Y\in\mathcal F_X$ を得る。
+
+$Y=X$ と仮定すると、各 $Q_k$ の全対角成分は零か1である。直交射影 $Q$ と単位ベクトル $v$ に対し $\|Qv\|^2=\langle v,Qv\rangle$、$\|(I-Q)v\|^2=1-\langle v,Qv\rangle$ である。従って各 $|ij\rangle$ は各 $Q_k$ によって固定されるか零に移る。射影を足すと $H=T_0$ である。つまり切り口内で標準解と異なる行列があれば、そこから実数値の別解が得られる。
+
+注意点が二つある。対角を取るのは選んだ周辺固有基底においてであり、周辺の重複固有空間内で基底を変えると $Y$ が変わり得る。また射影は入れ子になり $Q_{k+1}Q_k=Q_{k+1}$ を満たす。平面和の条件だけには、この作用素の等式は含まれていない。ここでは固定した切り口上の写像を使い、軌道空間どうしの全単射を仮定しない。後述する得点による証明は高さが非整数でも適用できる。
+\subsection{周辺行列を固定する}
+両周辺行列を独立に、指定された順序で対角化する。こうして得た切り口 $\PP H=(\diag E,\diag F)$ に残る群は
+\[
+ R=Z_{\U(p)}(\diag E)\times Z_{\U(q)}(\diag F).
+\]
+切り口内の二点が同じ局所ユニタリ軌道にあれば、両者は $R$ の元で移り合う。切り口を $R$ で割った空間から $\M(A)$ への自然な写像は同相写像である。実際、定義域がコンパクトで、コンパクト群による商である値域は Hausdorff 空間である。
+$Z_{\U(p)}(D)$ は $D$ と可換なユニタリ行列の群を表す。軌道についての主張を確認するため、$H'=(U\otimes V)H(U\otimes V)^*$ の両部分トレースを取る。第一の周辺行列には $U$ だけが、第二には $V$ だけが作用する。
+\[
+ \Tr_2 H'=U(\Tr_2 H)U^*,\qquad \Tr_1 H'=V(\Tr_1 H)V^* .
+\]
+両端が切り口上にあれば、$U,V$ はそれぞれの周辺行列の各固有空間を保つ。重複固有値に対応する空間内では任意のユニタリ変換がなお許される。
+
+二行の和が等しければ、成分ごとに大小がそろっているため二行は一致する。列も同様である。従って $T_0$ は同じ行の類と同じ列の類が定める各テンソル積部分空間上でスカラーとなる。周辺固有値が零のブロックも含め、$R$ の全要素が $T_0$ を固定する。これで条件2と3は同値となり、3から4は直ちに従う。
+
+\subsection{厳密な得点差が行列を一意に決める理由}
+式 \eqref{comparison} を仮定し、得点 $s_{ij}=x_i+y_j$ の降順に積基底を並べる。$T_0$ の対角も降順になる。両列に単一の添字を付け、$S=\diag s$、最初の $k$ 個の基底ベクトルへの射影を $P_k$ とする。切り口上の解は $S=\diag x\otimes I+I\otimes\diag y$ と部分トレースの条件から $\tr S(T_0-H)=0$ を満たす。部分和を使って書き直すと
+\[
+ 0=\sum_{k=1}^{pq-1}(s_k-s_{k+1})\tr P_k(T_0-H).
+\]
+$H$ の固有値を降順に並べた固有基底で $P_k$ の対角を $d_l$ とする。$0\le d_l\le1$ かつ総和は $k$ である。従って
+\[
+ \tr P_k(T_0-H)=\sum_{l\le k}\gamma_l(1-d_l)-\sum_{l>k}\gamma_l d_l
+ \ge(\gamma_k-\gamma_{k+1})\sum_{l>k}d_l\ge0 .
+\]
+$\gamma$ が下がる境界では得点差も正になる。そこで等号が成立するには $l\le k$ で $d_l=1$、それ以外で $d_l=0$ が必要である。従って各境界で上位固有空間への射影が一致する。射影の差を取れば $H=T_0$ となる。全固有値が等しい場合も明らかである。これで条件1から2が従う。
+
+\paragraph{等号条件の詳細。}
+$d=pq$ と置く。部分和への書き換えには第一式、固有値が下がる位置での評価には第二式を使った。
+\[
+ S=s_d I+\sum_{k<d}(s_k-s_{k+1})P_k,\qquad
+ \sum_{l\le k}(1-d_l)=\sum_{l>k}d_l .
+\]
+トレースが等しいので $I$ の項は消える。最初の $k$ 個では $\gamma_l$ を下界 $\gamma_k$ で、残りでは上界 $\gamma_{k+1}$ で置き換える。固有値が下がる位置では先の非負和の等号から第二式の右辺が零になる。単位固有ベクトル $v_l$ に対して $d_l=\|P_kv_l\|^2$ だから、値が零なら核に、1なら像に入る。これで重複固有値の内部で基底を区別せずに固有空間全体を復元できる。
+\input{deformation}
+\input{stretching}
+\input{example}
+\clearpage
+\appendix
+\input{invariants}
+\begin{thebibliography}{9}
+\bibitem{cm} M. Christandl and G. Mitchison.
+\href{https://arxiv.org/abs/quant-ph/0409016}{The spectra of density operators and the Kronecker coefficients of the symmetric group}.
+\bibitem{kemperman} J. H. B. Kemperman.
+\href{https://msp.org/pjm/1991/148-2/pjm-v148-n2-p06-s.pdf}{Sets of uniqueness and systems of inequalities having a unique solution}.
+Pacific Journal of Mathematics 148 (1991), 275--302.
+\bibitem{klyachko} A. Klyachko.
+\href{https://arxiv.org/abs/quant-ph/0409113}{Quantum marginal problem and representations of the symmetric group}.
+\bibitem{manivel} L. Manivel.
+\href{https://arxiv.org/abs/1411.3498}{On the asymptotics of Kronecker coefficients}.
+\bibitem{paradan} P.-\'E. Paradan.
+\href{https://arxiv.org/abs/1510.05080}{Stability property of multiplicities of group representations}.
+\bibitem{vallejo} E. Vallejo.
+\href{https://arxiv.org/abs/1408.6219}{Stability of Kronecker coefficients via discrete tomography}.
+\end{thebibliography}
+\end{document}

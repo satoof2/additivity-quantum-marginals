@@ -4,7 +4,22 @@ boundary cells 11 rank 10
 aggregate counts at scales 1 and 2 1 2
 height x labeled double reconstructions 33
   blocks 45/54 35/44 23/51 13/22 12/31 spectrum and both partial traces OK
+  disjoint blocks 11 positions, transfer rank 5
+  scale 1 labeled arrays 1
+  scale 2 labeled arrays 33
+  scale 3 labeled arrays 487
+  scale 4 labeled arrays 10849
 height y labeled double reconstructions 33
   blocks 43/52 33/42 25/51 15/24 14/31 spectrum and both partial traces OK
+  disjoint blocks 11 positions, transfer rank 5
+  scale 1 labeled arrays 1
+  scale 2 labeled arrays 33
+  scale 3 labeled arrays 487
+  scale 4 labeled arrays 10849
 height z labeled double reconstructions 33
   blocks 35/53 42/51 32/41 15/24 14/23 spectrum and both partial traces OK
+  disjoint blocks 11 positions, transfer rank 5
+  scale 1 labeled arrays 1
+  scale 2 labeled arrays 33
+  scale 3 labeled arrays 487
+  scale 4 labeled arrays 10849

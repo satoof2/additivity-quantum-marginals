@@ -7,6 +7,8 @@ Return to the integral setting of Section~\ref{sec:boxes}. For partitions of the
 \]
 where brackets denote complex Specht modules and multiplication scales the parts. We include boundedness as a separate condition to make the use of geometric reduction explicit.
 
+\paragraph{Two uses of a multiplicity.}
+In the symmetric group definition, the dimension counts vectors fixed by the simultaneous permutation of three factors. For the general linear groups the same integer counts copies of a local representation inside a global one. We will first see it inside an exterior power to use binary arrays, then as a restriction multiplicity to use partial traces.
 \begin{theorem}\label{six}
 Let $X$ be a nonempty finite down-set in a three-dimensional box, and choose one height axis. The following conditions are equivalent.
 \begin{enumerate}
@@ -33,6 +35,23 @@ Let $V=\C^p$, $W=\C^q$ and $Z=\C^{mh}$. Standard basis wedges of
 $\bigwedge^{mN}(V\otimes W\otimes Z)$ correspond to binary arrays with $mN$ occupied cells. Their diagonal torus weights are the three plane sums. The wedge for the replicated down-set is killed by the raising operators in each factor. Replacing any index by a smaller one duplicates an existing wedge factor. It is therefore a nonzero highest weight vector of weight
 $(mE,mF,(m\gamma)')$.
 
+In detail, write $v_{ijk}=e_i\otimes f_j\otimes l_k$ and let $B$ be the support of a binary array. Fix a lexicographic order to remove the sign ambiguity of the wedge. The torus with diagonal entries $x_i,y_j,z_k$ acts on its basis vector by the scalar
+\[
+ \bigwedge_{(i,j,k)\in B}v_{ijk}
+ \quad\longmapsto\quad
+ \left(\prod_{i} x_i^{E_i(B)}\prod_j y_j^{F_j(B)}
+ \prod_k z_k^{D_k(B)}\right)
+ \bigwedge_{(i,j,k)\in B}v_{ijk}.
+\]
+The exponents count the occurrences of each index. In contrast, an elementary raising operator acts by a sum over the factors on which it can lower the index. For the replicated down-set each term separately has two identical wedge factors and is zero. This argument is applied only to the specified reconstruction. Other binary arrays of this weight need not give highest weight vectors.
+
+\paragraph{Extracting the sign representation.}
+Write $d=mN$. For a space $V$ the Schur--Weyl decomposition is
+\[
+ V^{\otimes d}\cong\bigoplus_{\lambda\vdash d,\ \ell(\lambda)\le\dim V}
+ S_\lambda V\otimes[\lambda].
+\]
+Here $S_\lambda V$ is the irreducible polynomial representation of highest weight $\lambda$. Regroup $(V\otimes W\otimes Z)^{\otimes d}$ by its three factors and apply the decomposition to each. Alternating the $d$ slots retains the sign component of the diagonal symmetric group action. This explains both the exterior power and the conjugation of exactly one partition.
 The dimension of the highest weight space at this weight is $g_m$. Indeed apply Schur--Weyl duality separately in the three factors of the tensor power. Projecting the simultaneous permutation action to the sign representation gives multiplicity
 \[
  \dim\Hom_{\mathfrak S_{mN}}
@@ -41,6 +60,11 @@ The dimension of the highest weight space at this weight is $g_m$. Indeed apply 
 \]
 since twisting the last Specht module by sign conjugates its partition. This proves $g_m\ge1$ for every $m$, independently of any uniqueness assumption. Under \textbf{U} the entire torus weight space has dimension one. Consequently its highest weight subspace has dimension one. This proves \textbf{K}, hence \textbf{B}.
 
+Summarizing the dimension comparison, if $b_m$ is the labeled reconstruction count then
+\[
+ 1\le g_m\le b_m .
+\]
+The lower bound uses the down-set. The upper bound only uses inclusion of the highest weight space in the corresponding weight space. Neither argument says that $g_1=1$ forces $\mathbf K$.
 \paragraph{Why boundedness implies uniqueness.}
 Use the homomorphism $\rho:\U(p)\times\U(q)\to\U(pq)$ given by tensor product. The branching multiplicity
 \begin{equation}\label{branch}
@@ -49,6 +73,15 @@ Use the homomorphism $\rho:\U(p)\times\U(q)\to\U(pq)$ given by tensor product. T
 \end{equation}
 follows by taking the $[m\gamma]$ component for the simultaneous symmetric group action on $V^{\otimes mN}\otimes W^{\otimes mN}$. Here $S_\lambda$ denotes the Schur functor.
 
+Indeed, applying the preceding decomposition before and after grouping $V$ and $W$ gives
+\begin{align*}
+ S_{m\gamma}(V\otimes W)
+ &\cong\Hom_{\mathfrak S_d}([m\gamma],V^{\otimes d}\otimes W^{\otimes d})\\
+ &\cong\bigoplus_{\lambda,\nu\vdash d}
+ (S_\lambda V\otimes S_\nu W)\otimes
+ \Hom_{\mathfrak S_d}([m\gamma],[\lambda]\otimes[\nu]).
+\end{align*}
+The length bounds are implicit in the second line. Take the summand with $\lambda=mE,\nu=mF$ and use self-duality of the Specht modules. This recovers the same $g_m$ without a sign twist.
 Identify coadjoint spaces with Hermitian matrices using the trace pairing. The dual of the infinitesimal action is the pair of partial traces, since
 \[
  \tr\big(H(S\otimes I+I\otimes T)\big)
@@ -56,6 +89,13 @@ Identify coadjoint spaces with Hermitian matrices using the trace pairing. The d
 \]
 The orbit upstairs consists of matrices of spectrum $\gamma$. Requiring its image to lie in the orbit of $(E,F)$ and dividing by the smaller group therefore gives precisely $\M(A)$, before division by the common scalar $N$.
 
+More explicitly let $G=\U(p)\times\U(q)$, let $\mathcal O_\gamma$ be the large orbit and let $\mu=(\diag E,\diag F)$. Pair a Hermitian matrix $H$ with a skew-Hermitian matrix $K$ by $-i\tr(HK)$. The reduction in the branching criterion becomes
+\[
+ (\mathcal O_\gamma\cap\PP^{-1}(G\mu))/G
+ \ \cong\ (\mathcal O_\gamma\cap\PP^{-1}(\mu))/G_\mu
+ \ \cong\ \M(A).
+\]
+The middle expression fixes matrices, while the first fixes spectra. The identification is exactly the slice argument of Section~\ref{sec:states}. Positivity of the diagonal example ensures that the geometric fiber exists. Nonvanishing of the multiplicities is a separate hypothesis supplied by the wedge argument.
 Paradan \cite[Proposition 2.3]{paradan} identifies bounded, non-identically-zero stretched branching multiplicities with a one-point reduction. Both groups here are compact and connected, the weights are dominant integral, and nonvanishing was proved by the wedge construction. The homomorphism may have a central kernel. The proposition requires neither a free action nor a simple spectrum. It gives \textbf{Q}. Theorem~\ref{quantum} and Lemma~\ref{threshold} give \textbf{A}.
 
 Finally, strict separation is symmetric in the axes. Applying the equivalence for each choice proves the last assertion. This asserts neither equality of individual coefficients across axes nor homeomorphism of the three quotient spaces.
