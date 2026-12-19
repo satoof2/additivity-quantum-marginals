@@ -1,0 +1,100 @@
+\section{An eleven-cell example at volume sixty}\label{sec:example}
+Consider the height table from Vallejo \cite[Example 3.12]{vallejo},
+\[
+ A=\begin{pmatrix}
+ 5&5&5&4&4\\
+ 5&5&5&3&3\\
+ 3&3&1&1&0\\
+ 2&1&1&1&0\\
+ 2&1&0&0&0
+ \end{pmatrix},\qquad
+ \begin{aligned}
+ E&=(23,21,8,5,3),\\
+ F&=(17,15,12,9,7),\\
+ D&=(20,14,12,8,6).
+ \end{aligned}
+\]
+The entries sum to $60$. The original binary uniqueness and failure of additivity are classical. See also \cite[Examples 4.8 and 6.5]{vallejo}. Here a single calculation gives the fractional segment, the number of labeled double reconstructions, an explicit second quantum orbit, and the coefficient sequence.
+
+\subsection{Pinning down the fractional solutions}
+Give the three coordinate sets the weights
+\[
+ (16,14,4,2,0),\quad (11,9,4,2,0),\quad (-4,-11,-13,-16,-18).
+\]
+Their sum at each cell is nonnegative inside and nonpositive outside. The total score is fixed by the plane sums and attains the maximum allowed by the individual constraints $0\le Y_{ijk}\le1$. Thus only zero-score cells can change. The following table lists all of them, with $ijk$ denoting the three one-based indices, and specifies a signed change $\Delta$.
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+$\Delta$ & Cells\\\midrule
+$+1$ & $145,\ 244,\ 351,\ 413,\ 422,\ 531$\\
+$-1$ & $154,\ 235,\ 323,\ 512$\\
+$-2$ & $441$\\\bottomrule
+\end{tabular}
+\end{center}
+All plane sums of $\Delta$ vanish. To see that this is the only direction, take absolute values of the changes, whose signs are forced by the original entries. Balancing planes with two variable cells equates the magnitudes along
+\[
+ 413,\ 323,\ 351,\ 154,\ 145,\ 235,\ 244
+ \qquad\text{and}\qquad
+ 235,\ 531,\ 512,\ 422 .
+\]
+The plane with first coordinate 4 forces the magnitude at $441$ to be twice their common value. This gives
+\[
+ \mathcal F_X=\{X+t\Delta:0\le t\le1/2\}.
+\]
+The cell $145$ rules out a second binary point. At the same time the endpoint $t=1/2$ is a fractional witness to nonadditivity. A weak score separation would therefore be insufficient in Lemma~\ref{threshold}.
+
+\subsection{Why the double reconstruction count is 33}
+The aggregate counts of two labeled copies must be $2X$ or $2X+\Delta$. The first choice forces the original duplicated array. For the second, each layer has two cells of absolute change one. In four layers these have opposite signs, so one copy makes the exchange and the other remains unchanged. In the layer containing $441$, both copies lose that cell, and the two positive cells must go to different copies. In either case there are exactly two choices per layer. This description works for each choice of height axis. The total number is
+\[
+ 1+2^5=33 .
+\]
+The two aggregate arrays and the 33 labeled arrays count different objects.
+
+\subsection{A second state with identical marginal matrices}
+Choose a height axis and denote the corresponding height table by $H$. In the remaining coordinates, kept in their original order, start with $R=2\diag(H)$ on $\C^5\otimes\C^5$. The following pairs of basis indices are the projections of the two unit-change cells in each layer.
+\begin{center}
+\begin{tabular}{c*{5}{c}}
+\toprule
+Height & $k=1$ & $k=2$ & $k=3$ & $k=4$ & $k=5$\\\midrule
+$x$ & $45,54$ & $35,44$ & $23,51$ & $13,22$ & $12,31$\\
+$y$ & $43,52$ & $33,42$ & $25,51$ & $15,24$ & $14,31$\\
+$z$ & $35,53$ & $42,51$ & $32,41$ & $15,24$ & $14,23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+On each disjoint pair replace the principal block by
+\[
+ \begin{pmatrix}2k-1&1\\1&2k-1\end{pmatrix}.
+\]
+Decrease by two the diagonal entry at the projection of $441$. Call the result $R_*$. In an ordinary layer the block has the old eigenvalues $2k,2k-2$. In the exceptional layer the two original entries were both $2k-2$, and the third entry was $2k$. The same three eigenvalues remain after the change.
+
+Within each pair both indices differ, so the off-diagonal terms vanish under either partial trace. The diagonal difference is the projection of $\Delta$ along the height axis and has zero row and column sums. Hence $R/120$ and $R_*/120$ have the same three spectra and the same marginal matrices. All marginal eigenvalues are simple, so any local unitary identifying the two would be diagonal in both factors. It cannot create the displayed off-diagonal entries.
+
+\subsection{Counting the stretched multiplicities}
+For all three choices of height,
+\begin{equation}\label{floor}
+ g_m=1+\lfloor m/2\rfloor .
+\end{equation}
+We give the weight-space argument because counting labeled arrays alone would only give an upper bound. Write $a_k$ for the weights on the chosen height axis and $s_{ij}$ for the sum of the two remaining weights. In this subsection $D,E,F$ refer to the corresponding reordered axes.
+
+Order the product basis by decreasing $s$, breaking ties by decreasing $H$. This also orders $H$ decreasingly. Indeed the height counts the strictly positive layers plus possibly the one layer at equality, and the $a_k$ are strictly decreasing. In $S_{mD'}(\C^5\otimes\C^5)$ the maximal score is thus $\sum_{ij}s_{ij}mH_{ij}$, precisely the score of the target local weight $(mE,mF)$. Every local raising operator strictly increases score because the two local weight lists are strictly decreasing. Consequently every vector of the target weight is already a local highest weight vector.
+
+The maximal-score subspace is the tensor product over score ties of the irreducible modules with highest weights given by the corresponding sublists of $mH$. To see this, generate the Schur module from its highest weight vector by monomials in lowering operators. Any operator crossing a strict score drop decreases score irreversibly. The remaining operators generate the irreducible module of the block diagonal subgroup through that highest weight vector.
+
+Constant-height blocks contribute only determinant powers. Each of the five variable blocks has score $-a_k$ and consists of the projected zero-score cells at that layer. Exactly one position has height $k$ and the others height $k-1$. Its representation is the determinant to power $m(k-1)$ times the $m$th symmetric power of the standard representation of that block. Its monomial basis distributes $m$ units among those positions.
+
+The total in each block enforces the height sum. The target local weight enforces the other two sets of plane sums. Thus the monomials at that weight correspond exactly to integer arrays $mX+l\Delta$ in $[0,m]$. Cell $145$ makes $l$ integral and $441$ forces $0\le l\le m/2$, proving \eqref{floor}. In particular $g_1=1$ and $g_2=2$ despite the 33 labeled reconstructions at scale two.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{verify.py} checks the score signs, boundary rank, the two small scales and the quantum construction using integer and rational arithmetic. Equation~\eqref{floor} for general $m$ follows from the argument above.
+
+\section{Scope and limitations}
+\paragraph{Downward closure.}
+In a $2\times2\times2$ box take just $111,222$. All three plane sums are $(1,1)$, also realized by $112,221$. Yet the conjugate height partition is $(2)$ and
+$g((2m),(m,m),(m,m))=1$ by self-duality. The quantum problem has a pure state with both marginals maximally mixed, unique up to local unitaries by the Schmidt decomposition. The classical proposition survives, but the six-way equivalence fails.
+
+\paragraph{The three spectra and the quotient.}
+For $A=\left(\begin{smallmatrix}1&1\\0&0\end{smallmatrix}\right)$ the first local eigenline can vary if one fixes only spectra and omits the quotient. Conversely, for $A=\left(\begin{smallmatrix}2&1\\1&0\end{smallmatrix}\right)$ the product of the normalized marginals has rank four, whereas the standard state has rank three. Thus even fixing both marginal matrices does not replace the global spectrum.
+
+\paragraph{Open questions.}
+The disk gives a local lower bound. Which balanced comparison systems determine the full local quotient? Can the first stretch with multiplicity greater than one be bounded effectively using the comparison data? Neither the local argument nor the invariant in the appendix identifies that first stretch.

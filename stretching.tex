@@ -1,0 +1,67 @@
+\section{Stretching and six equivalent conditions}\label{sec:kr}
+Return to the integral setting of Section~\ref{sec:boxes}. For partitions of the same integer $d$, let
+\[
+ g(\lambda,\mu,\nu)=
+ \dim\big([\lambda]\otimes[\mu]\otimes[\nu]\big)^{\mathfrak S_d},
+ \qquad g_m=g(m\gamma,mE,mF),
+\]
+where brackets denote complex Specht modules and multiplication scales the parts. We include boundedness as a separate condition to make the use of geometric reduction explicit.
+
+\begin{theorem}\label{six}
+Let $X$ be a nonempty finite down-set in a three-dimensional box, and choose one height axis. The following conditions are equivalent.
+\begin{enumerate}
+\item[\textbf{A}] The occupied and empty cells are strictly separated by a sum of three coordinate scores.
+\item[\textbf{R}] The only $[0,1]$ array with the three labeled plane sums of $X$ is $X$.
+\item[\textbf{U}] For every $m\ge1$ the height-replicated array is the only binary array with plane sums \eqref{rep}.
+\item[\textbf{K}] $g_m=1$ for every $m\ge1$.
+\item[\textbf{B}] $\sup_{m\ge1}g_m<\infty$.
+\item[\textbf{Q}] The space of bipartite states with global and marginal spectra $(\gamma,E,F)/N$ modulo local unitaries is a point.
+\end{enumerate}
+The truth of each condition is independent of the choice of height axis.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{threshold} and Proposition~\ref{classical} give the classical equivalences. We complete the chain
+\[
+ \mathbf A\iff\mathbf R\iff\mathbf U
+ \ \Longrightarrow\ \mathbf K\ \Longrightarrow\ \mathbf B
+ \ \Longrightarrow\ \mathbf Q\ \Longrightarrow\ \mathbf A.
+\]
+
+\paragraph{Why replication gives a highest weight vector.}
+Let $V=\C^p$, $W=\C^q$ and $Z=\C^{mh}$. Standard basis wedges of
+$\bigwedge^{mN}(V\otimes W\otimes Z)$ correspond to binary arrays with $mN$ occupied cells. Their diagonal torus weights are the three plane sums. The wedge for the replicated down-set is killed by the raising operators in each factor. Replacing any index by a smaller one duplicates an existing wedge factor. It is therefore a nonzero highest weight vector of weight
+$(mE,mF,(m\gamma)')$.
+
+The dimension of the highest weight space at this weight is $g_m$. Indeed apply Schur--Weyl duality separately in the three factors of the tensor power. Projecting the simultaneous permutation action to the sign representation gives multiplicity
+\[
+ \dim\Hom_{\mathfrak S_{mN}}
+ \big(\mathrm{sgn},[mE]\otimes[mF]\otimes[(m\gamma)']\big)
+ =g_m ,
+\]
+since twisting the last Specht module by sign conjugates its partition. This proves $g_m\ge1$ for every $m$, independently of any uniqueness assumption. Under \textbf{U} the entire torus weight space has dimension one. Consequently its highest weight subspace has dimension one. This proves \textbf{K}, hence \textbf{B}.
+
+\paragraph{Why boundedness implies uniqueness.}
+Use the homomorphism $\rho:\U(p)\times\U(q)\to\U(pq)$ given by tensor product. The branching multiplicity
+\begin{equation}\label{branch}
+ \dim\Hom_{\U(p)\times\U(q)}
+ \big(S_{mE}V\otimes S_{mF}W,\ S_{m\gamma}(V\otimes W)\big)=g_m
+\end{equation}
+follows by taking the $[m\gamma]$ component for the simultaneous symmetric group action on $V^{\otimes mN}\otimes W^{\otimes mN}$. Here $S_\lambda$ denotes the Schur functor.
+
+Identify coadjoint spaces with Hermitian matrices using the trace pairing. The dual of the infinitesimal action is the pair of partial traces, since
+\[
+ \tr\big(H(S\otimes I+I\otimes T)\big)
+ =\tr((\Tr_2 H)S)+\tr((\Tr_1 H)T).
+\]
+The orbit upstairs consists of matrices of spectrum $\gamma$. Requiring its image to lie in the orbit of $(E,F)$ and dividing by the smaller group therefore gives precisely $\M(A)$, before division by the common scalar $N$.
+
+Paradan \cite[Proposition 2.3]{paradan} identifies bounded, non-identically-zero stretched branching multiplicities with a one-point reduction. Both groups here are compact and connected, the weights are dominant integral, and nonvanishing was proved by the wedge construction. The homomorphism may have a central kernel. The proposition requires neither a free action nor a simple spectrum. It gives \textbf{Q}. Theorem~\ref{quantum} and Lemma~\ref{threshold} give \textbf{A}.
+
+Finally, strict separation is symmetric in the axes. Applying the equivalence for each choice proves the last assertion. This asserts neither equality of individual coefficients across axes nor homeomorphism of the three quotient spaces.
+\end{proof}
+
+\begin{cor}\label{converse}
+For a nonzero plane partition $A$ with row sums $E$, column sums $F$, and decreasing entry list $\gamma$, failure of additivity forces the sequence $g(m\gamma,mE,mF)$ to be unbounded.
+\end{cor}
+The statement concerns all multiples. It does not give a bound on the first $m$ for which $g_m>1$. The forward implication from additivity to multiplicity one also follows from Vallejo \cite[Theorems 3.5 and 6.4]{vallejo} using the corresponding minimality and uniqueness conditions.

@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{193652}
+\definecolor{sea}{HTML}{00665B}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Additivity and Uniqueness in Discrete Tomography and the Quantum Marginal Problem}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Additivity and uniqueness}
+\fancyhead[R]{\small\sffamily\color{sea}Discrete tomography and quantum marginals}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\U}{\mathrm U}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Additivity and Uniqueness in Discrete\\[4pt]
+Tomography and the Quantum Marginal Problem\par}
+\medskip
+{\sffamily\color{sea}Working paper}
+\end{center}
+
+\begin{abstract}
+Let $A$ be a nonzero rectangular array of nonnegative reals weakly decreasing along rows and columns. Prescribe the global spectrum of a bipartite state by the entries of $A$ and its two marginal spectra by the row and column sums, all divided by the sum of the entries. We prove that the space of solutions modulo local unitaries is a point exactly when strict comparisons between entries of $A$ can be realized by sums of row and column scores. Otherwise every neighborhood of the diagonal orbit contains an embedded closed disk centered there. The construction allows repeated eigenvalues and zero entries. For integral arrays we relate this dichotomy to uniqueness under layer replication, fractional reconstruction, and boundedness of stretched Kronecker coefficients. An eleven-cell calculation in a classical example separates uniqueness at the original scale from uniqueness at every scale.
+\end{abstract}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\bigskip
+\noindent{\sffamily\bfseries\color{ink}Guide to the proofs}\par
+The quantum argument in Sections~\ref{sec:states}--\ref{sec:disk} uses matrix analysis and the implicit function theorem. Section~\ref{sec:kr} uses a branching result of Paradan to connect it to multiplicities. Appendix~\ref{sec:alternative} gives a separate invariant-theoretic proof of the converse for integral arrays.
+\clearpage
+
+\section{Introduction}
+A binary array can be the only one with prescribed plane sums even though the same measurements admit a line segment of fractional reconstructions. What does the distinction mean for a quantum state built from the heights of the array? The answer depends on whether a linear score can strictly separate occupied cells from empty ones.
+
+A bipartite state has three spectra of interest, those of the state and of its two partial traces. Prescribing these spectra leaves the freedom to change the two local bases. In this paper uniqueness always factors out that freedom. A matrix of heights supplies a distinguished solution, diagonal in a product basis. We ask when its orbit exhausts the solution space.
+
+\paragraph{The role of strict comparisons.}
+Call a real array $A$ \emph{additive} if there are real scores $x_i,y_j$ such that
+\begin{equation}\label{comparison}
+ A_{ij}>A_{kl}\quad\Longrightarrow\quad x_i+y_j>x_k+y_l .
+\end{equation}
+Ties in height impose no condition. In particular the values of $A$ need not themselves be sums of scores. For a finite array this is a linear feasibility test. One can require every strict score difference in \eqref{comparison} to be at least one by rescaling.
+
+\paragraph{Main results.}
+Theorem~\ref{quantum} shows that additivity is equivalent to isolation of the diagonal orbit and also to global uniqueness. When feasibility fails, a balanced collection of comparisons specifies entries of a skew-Hermitian matrix. Exponentiating it preserves the global spectrum. We adjust its coefficients to preserve both marginal matrices exactly. A phase associated to the balance relation survives local conjugation and supplies the angular coordinate of a disk.
+
+For integer heights, Theorem~\ref{six} gives six equivalent tests. In particular, if all the stretched Kronecker coefficients attached to this array are one, the array is additive. This converse concerns the triples produced by plane partitions. It does not classify arbitrary stable triples.
+
+\paragraph{Relation to previous work.}
+Kemperman \cite[Theorem 4.50 and Remark 4.51]{kemperman} characterized strong uniqueness for finite supports using separation, in a setting that allows general families of maps. Vallejo \cite[Theorems 3.4, 3.5, 3.8 and 6.4]{vallejo} related binary uniqueness, minimality, uniqueness at fixed entry multiset, and additivity under dilation. His stability results and Manivel's work on additive tableaux \cite{manivel} establish the forward connection to stable multiplicities.
+
+The relation between marginal spectra and representation theory is developed in \cite{klyachko,cm}. Paradan \cite[Proposition 2.3]{paradan} relates bounded nonzero stretching multiplicities to a single point in a reduced space. This supplies the step from boundedness to quantum uniqueness. We give the classical arguments explicitly to specify the quantifiers. The main additional step is to pass from failure of additivity to distinct quantum orbits, including in the presence of repeated rows and columns.
+
+\section{Boxes, plane sums and height tables}\label{sec:boxes}
+Write $[p]=\{1,\ldots,p\}$. Let $X$ be the indicator of a nonempty down-set in $[p]\times[q]\times[h]$ with the coordinatewise order. Thus every occupied cell forces all cells with smaller or equal coordinates to be occupied. Choose the third axis as height. Put
+\[
+ A_{ij}=\sum_kX_{ijk},\quad E_i=\sum_{j,k}X_{ijk},\quad
+ F_j=\sum_{i,k}X_{ijk},\quad D_k=\sum_{i,j}X_{ijk}.
+\]
+The entries of $A$ decrease weakly in both directions and $X_{ijk}=\mathbf1_{\{k\le A_{ij}\}}$. The vectors $E,F,D$ are partitions of $N=\sum_{i,j}A_{ij}$ with trailing zeros allowed. In particular, $E,F$ are the row and column sums of $A$.
+
+The decreasing list $\gamma$ of the $pq$ entries of $A$ is the conjugate partition $D'$, because $D_k$ counts columns of height at least $k$. This conjugation is essential in the quantum and representation-theoretic statements.
+
+\begin{lemma}\label{threshold}
+Condition \eqref{comparison} is equivalent to the existence of $x_i,y_j,z_k$ for which $x_i+y_j+z_k$ is strictly positive on the occupied cells of $X$ and strictly negative elsewhere.
+\end{lemma}
+\begin{proof}
+Given two columns of strictly different heights, take a layer occupied in the taller one and empty in the shorter one. Subtracting the scores cancels $z_k$. Conversely, in each layer $k$ every occupied column has higher score $x_i+y_j$ than every empty column. Choose $-z_k$ strictly between the two sets of scores. In a full or empty layer take the threshold outside their range.
+\end{proof}
+
+\paragraph{Two different scalings.}
+To replicate the height layers $m$ times replace each layer by $m$ labeled copies placed consecutively. The new height table is $mA$. The new plane sums are
+\begin{equation}\label{rep}
+ mE,\quad mF,\quad (m\gamma)'=
+ (\underbrace{D_1,\ldots,D_1}_{m},\ldots,
+  \underbrace{D_h,\ldots,D_h}_{m}).
+\end{equation}
+For instance $D=(3,1)$ gives $(3,3,1,1)$ at $m=2$, whereas scaling the entries would give $(6,2)$. All competing binary arrays have the same labeled plane sums as the replicated array. They need not be down-sets.
+
+\section{Fractional and replicated reconstructions}\label{sec:classical}
+Here $X$ may be any binary array on the box. Let $T$ be the linear map recording the three plane-sum vectors. Its column at $a=(i,j,k)$ is $b_a=e_i\oplus f_j\oplus l_k$, using standard basis vectors in the three summands. Put
+\[
+ \mathcal F_X=\{Y\in[0,1]^{pqh}:TY=TX\}.
+\]
+\begin{prop}\label{classical}
+Strict separation of the occupied and empty cells by coordinate scores is equivalent to $\mathcal F_X=\{X\}$. For each $m\ge1$, uniqueness of the replicated binary array is equivalent to
+\[
+ \mathcal F_X\cap (m^{-1}\Z)^{pqh}=\{X\}.
+\]
+Consequently uniqueness at every replication factor is equivalent to strict separation. At each fixed factor the truth of uniqueness is independent of the chosen axis.
+\end{prop}
+\begin{proof}
+Set $\sigma_a=2X_a-1$. Strict separation holds exactly when the convex hull of $\sigma_ab_a$ misses zero. Indeed its closest point to zero then has positive inner product with every vertex. If $\sum_a c_a\sigma_ab_a=0$ with $c_a\ge0$ and $\sum_a c_a=1$, then $Y_a=X_a-\sigma_ac_a$ gives a different member of $\mathcal F_X$. Conversely a different member gives these coefficients by dividing $|Y_a-X_a|$ by their total. A representation of zero with minimal support is affinely independent, so solving its integer linear system gives rational coefficients.
+
+Average the $m$ copies of each layer of any competing reconstruction. This gives a point of the indicated grid in $\mathcal F_X$. If its average equals $X$, every entry of every copy is forced, since the endpoints of $[0,1]$ are extreme.
+
+Conversely, given a grid point $Y$, list each position $(i,j)$ of layer $k$ consecutively $mY_{ijk}$ times. Distribute the list cyclically among $m$ copies. Each run has length at most $m$, so a position occurs at most once in each copy. The list has length $mD_k$, giving exactly $D_k$ entries per copy. The other two sets of sums follow by adding over the copies. A different grid point thus gives a different binary array. The rationality above proves the assertion for all factors, and the grid description is symmetric in the axes.
+\end{proof}
+
+\section{The quantum fiber and the diagonal orbit}\label{sec:states}
+We now allow arbitrary nonnegative real heights $A_{ij}$ decreasing weakly in each coordinate, with $N=\sum A_{ij}>0$. Retain $E,F$ for the row and column sums and $\gamma$ for the decreasing list of entries. On $\C^p\otimes\C^q$ use the product basis indexed by $u=(i,j)$ and write
+\[
+ T_0=\diag(A_{ij}),\qquad
+ \PP H=(\Tr_2 H,\Tr_1 H).
+\]
+Here $T_0$ is a diagonal matrix of size $pq$. The plane-sum map $T$ of Section~\ref{sec:classical} will no longer be used. We work with $H=N\rho$ so that all spectra are unnormalized. Define
+\[
+ \M(A)=
+ \{H\succeq0:\spec H=\gamma,\quad
+ \spec(\Tr_2 H)=E,\ \spec(\Tr_1 H)=F\}
+/(\U(p)\times\U(q)).
+\]
+The action is conjugation by $U\otimes V$ and the space carries the quotient topology. The actual density matrices are obtained by dividing by $N$. Denote the orbit of $T_0$ by $o$.
+
+\begin{theorem}[Quantum dichotomy]\label{quantum}
+The following are equivalent.
+\begin{enumerate}
+\item $A$ is additive.
+\item The only Hermitian matrix with spectrum $\gamma$ and $\PP H=\PP T_0$ is $T_0$.
+\item $\M(A)$ is a point.
+\item $o$ is isolated in $\M(A)$.
+\end{enumerate}
+If additivity fails, every neighborhood of $o$ contains an embedded closed two-dimensional disk with center $o$. There is also a nonconstant real symmetric analytic arc through $T_0$ with both marginal matrices fixed.
+\end{theorem}
+
+\subsection{Fixing the marginal matrices}
+Diagonalize the two marginals independently, in the prescribed order. On the resulting slice $\PP H=(\diag E,\diag F)$ the remaining group is
+\[
+ R=Z_{\U(p)}(\diag E)\times Z_{\U(q)}(\diag F).
+\]
+Two slice points in the same local unitary orbit are related by an element of $R$. The slice quotient by $R$ maps homeomorphically to $\M(A)$ by compactness and the Hausdorff property of a compact group quotient.
+
+If two rows have equal sums, they are equal entry by entry, since they are comparable coordinatewise. The same holds for columns. Thus $T_0$ is scalar on each product of an equal-row and an equal-column subspace. It is fixed by all of $R$, including the blocks associated with zero marginal eigenvalues. This proves the equivalence of assertions 2 and 3. Assertion 3 implies 4.
+
+\subsection{Strict scores force a single matrix}
+Assume \eqref{comparison}. Order the product basis by decreasing scores $s_{ij}=x_i+y_j$. The diagonal of $T_0$ is then decreasing too. Use single indices for both lists, let $S=\diag s$ and let $P_k$ project onto the first $k$ basis vectors. For a solution in the slice, the partial traces give $\tr S(T_0-H)=0$ because $S=\diag x\otimes I+I\otimes\diag y$. Summation by parts yields
+\[
+ 0=\sum_{k=1}^{pq-1}(s_k-s_{k+1})\tr P_k(T_0-H).
+\]
+In a decreasing eigenbasis of $H$ let $d_l$ be the diagonal entries of $P_k$. They lie in $[0,1]$ and sum to $k$. Therefore
+\[
+ \tr P_k(T_0-H)=\sum_{l\le k}\gamma_l(1-d_l)-\sum_{l>k}\gamma_l d_l
+ \ge(\gamma_k-\gamma_{k+1})\sum_{l>k}d_l\ge0 .
+\]
+At each drop of $\gamma$ the score difference is strictly positive. Equality forces $d_l=1$ for $l\le k$ and $d_l=0$ otherwise. Thus the spectral projections at all drops agree. Taking their differences gives $H=T_0$, also immediate for a constant spectrum. This proves assertion 1 implies 2.
+
+\input{deformation}
+\input{stretching}
+\input{example}
+\appendix
+\input{invariants}
+\begin{thebibliography}{9}
+\bibitem{cm} M. Christandl and G. Mitchison.
+\href{https://arxiv.org/abs/quant-ph/0409016}{The spectra of density operators and the Kronecker coefficients of the symmetric group}.
+\bibitem{kemperman} J. H. B. Kemperman.
+\href{https://msp.org/pjm/1991/148-2/pjm-v148-n2-p06-s.pdf}{Sets of uniqueness and systems of inequalities having a unique solution}.
+Pacific Journal of Mathematics 148 (1991), 275--302.
+\bibitem{klyachko} A. Klyachko.
+\href{https://arxiv.org/abs/quant-ph/0409113}{Quantum marginal problem and representations of the symmetric group}.
+\bibitem{manivel} L. Manivel.
+\href{https://arxiv.org/abs/1411.3498}{On the asymptotics of Kronecker coefficients}.
+\bibitem{paradan} P.-\'E. Paradan.
+\href{https://arxiv.org/abs/1510.05080}{Stability property of multiplicities of group representations}.
+\bibitem{vallejo} E. Vallejo.
+\href{https://arxiv.org/abs/1408.6219}{Stability of Kronecker coefficients via discrete tomography}.
+\end{thebibliography}
+\end{document}

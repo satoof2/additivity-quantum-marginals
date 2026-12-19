@@ -1,0 +1,33 @@
+\section{An invariant-theoretic proof of the converse}\label{sec:alternative}
+We give a second proof that $\mathbf K$ implies $\mathbf A$. It uses the finite multiplicity criterion of Paradan \cite[Eq.\ (5.19), Lemma 5.4 and Theorem 5.5]{paradan} instead of constructing nearby states. The key is to retain directions changing both the row and column classes in a quotient of Lie algebras.
+
+\subsection{The branching setup}
+Use the tensor product homomorphism of \eqref{branch} and write $G=\U(p)\times\U(q)$, $\widetilde G=\U(pq)$. Order the product basis by decreasing height, resolving ties lexicographically. The upper triangular subgroups of the complexified local groups map into the upper triangular subgroup upstairs. In fact a basis vector indexed by $(i,j)$ can only move to combinations with indices $(k,l)$ satisfying $k\le i$ and $l\le j$, which occur no later in the order. This choice does not assume that scores realize the order.
+
+The upper dominant integral weight $\widetilde\mu=\diag(A_{ij})$ projects to the lower dominant integral weight $\mu=(E,F)$. Let $H=G_\mu$ be its lower stabilizer. The nilpotent spaces $\mathfrak n_\mu,\widetilde{\mathfrak n}_{\widetilde\mu}$ are the strict upper blocks between distinct weight levels. The map $\bar\rho$ between them is obtained from the differential on the parabolic algebras by passing to the quotients by the diagonal Levi blocks. In particular equal-height components upstairs are omitted. With
+\[
+ W_0=\widetilde{\mathfrak n}_{\widetilde\mu}/\bar\rho(\mathfrak n_\mu)
+\]
+the implication (a) to (c) of the cited theorem says that if all the multiplicities in \eqref{branch} equal one, each $H$-type has finite multiplicity in $\Sym(W_0^*)$ across all degrees. In particular its invariant subspace must be finite dimensional.
+
+\subsection{A quotient carrying the comparisons}
+Use the representative table $C$ from Lemma~\ref{balance}. Denote the spaces of the original row and column classes by $V_i$ and $U_j$, respectively, and set $L_{ij}=V_i\otimes U_j$. Equality of sums is equivalent to equality of rows or columns, as proved in Section~\ref{sec:states}. Thus
+\[
+ H=\prod_i\U(V_i)\times\prod_j\U(U_j),\qquad
+ \widetilde{\mathfrak n}_{\widetilde\mu}
+ =\bigoplus_{C_{ij}>C_{kl}}\Hom(L_{kl},L_{ij}).
+\]
+In particular the image of $H$ fixes $\widetilde\mu$ and every summand is $H$-stable. Let $Z$ be the sum of the summands with $i\ne k$ and $j\ne l$. The differential $X\otimes I+I\otimes Y$ has zero projection onto $Z$, as each term preserves one class. We obtain an equivariant surjection $W_0\to Z$. We have retained the original multiplicities of all row and column classes.
+
+\subsection{Contracting a balanced multiset}
+Assume nonadditivity and take the balanced multiset of Lemma~\ref{balance}. A comparison $(i,j)\to(k,l)$ selects the variable
+\[
+ T_{ij,kl}\in V_i\otimes U_j\otimes V_k^*\otimes U_l^* .
+\]
+The operator direction is from the lower height to the higher one. For every occurrence of the comparison take a copy of the same variable. In their tensor product every row class has as many vector slots as covector slots, and likewise for every column class. Pair these slots arbitrarily within each class and evaluate all pairings. This produces an $H$-invariant polynomial $P$ on $Z$.
+
+It is important that repeating a variable does not annihilate the polynomial. Choose $v_i\in V_i$, $\phi_i\in V_i^*$ and $u_j\in U_j$, $\psi_j\in U_j^*$ with $\phi_i(v_i)=\psi_j(u_j)=1$. At
+\[
+ T_{ij,kl}=v_i\otimes u_j\otimes\phi_k\otimes\psi_l
+\]
+every contraction equals one. Thus $P$ is nonzero and has positive degree. Its pullback to $W_0$ remains nonzero by surjectivity. All powers of the pullback are linearly independent since the polynomial ring is a domain and their degrees are distinct. This contradicts finite multiplicity of the trivial type. Hence $A$ is additive.

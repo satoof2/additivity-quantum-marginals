@@ -1,0 +1,129 @@
+\section{From a failed comparison to exact deformations}\label{sec:deform}
+We prove the contrapositive of assertion 4 implies 1. The construction has two steps. A balance relation cancels the leading variation of the marginal diagonals. A symmetry then confines the error at every order to a space on which we can solve for corrections.
+
+\subsection{Removing redundant comparisons}
+Replace each class of identical rows by one representative, and do the same for columns. Call the resulting array $C$ of size $a\times b$. Distinct rows remain distinct since a representative of any distinguishing column remains, and conversely for columns. Restricting scores or copying them back shows that $C$ and $A$ are additive simultaneously.
+
+On the reduced grid put $h_{ij}=e_i\oplus f_j\in\R^a\oplus\R^b$. For each strict comparison $\alpha:u\to v$ with $C_u>C_v$ set
+\[
+ w_\alpha=h_v-h_u,\qquad \delta_\alpha=C_u-C_v>0.
+\]
+A score vector as in \eqref{comparison} has negative inner product with every $w_\alpha$.
+
+\begin{lemma}[Balanced comparisons]\label{balance}
+If $C$ is nonadditive, there is a nonempty set $I$ of strict comparisons changing both indices, with positive integers $c_\alpha$ satisfying
+\begin{equation}\label{relation}
+ \sum_{\alpha\in I}c_\alpha w_\alpha=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Nonadditivity puts zero in the convex hull of the comparison vectors by strict separation. As in Proposition~\ref{classical}, a minimal-support convex representation has rational coefficients. Clear denominators. Among all nonempty balanced multisets of comparisons choose one of minimum total size, counting repetitions.
+
+Suppose $(i,j)\to(k,j)$ occurs. Then $i<k$ by monotonicity. Row balance provides another comparison $u\to(i,l)$. Replace these two comparisons by $u\to(k,l)$. The new comparison is strict since $C_u>C_{il}\ge C_{kl}$, and
+\[
+ h_{kl}-h_u=(h_{il}-h_u)+(h_{kj}-h_{ij}).
+\]
+The multiset stays nonempty and balanced but gets shorter. The same argument after transposition excludes comparisons in a single row. Group repeated comparisons to obtain \eqref{relation}.
+\end{proof}
+
+\subsection{Correcting off-diagonal entries}
+Work on $\C^a\otimes\C^b$ with $T=\diag(C_u)$, using $\PP$ for the corresponding partial traces. We do not renormalize after deleting repetitions. Let
+\[
+ L=\Span_{\R}\{w_\alpha:\alpha\in I\},\qquad r=\dim L<|I|.
+\]
+Choose a skew-Hermitian matrix $K=K(z,b')$ with a complex variable $z_\alpha$ for each comparison in $I$, placed at $K_{vu}=z_\alpha$, $K_{uv}=-\overline{z_\alpha}$. Here $b'$ is a vector of auxiliary variables, one per pair in each of the two lists below.
+\begin{itemize}
+\item For $i<k$ choose a column $j$ with $C_{ij}>C_{kj}$ and place a variable at $K_{kj,ij}$.
+\item For $j<l$ choose a row $i$ with $C_{ij}>C_{il}$ and place a variable at $K_{il,ij}$.
+\end{itemize}
+Strict witnesses exist since the representative rows and columns are distinct. Complete the opposite positions by skew-Hermitian symmetry and put zeros elsewhere. The three types of positions are disjoint since a main comparison changes both indices.
+
+Let $H=e^KTe^{-K}$. Write $\Phi$ for the strict lower triangles of its two marginals. Their entries are sums of the form $\sum_j H_{kj,ij}$ and $\sum_i H_{il,ij}$. At the origin,
+\[
+ dH_{vu}=[dK,T]_{vu}=(C_u-C_v)dK_{vu}.
+\]
+Each auxiliary position contributes to exactly one of the sums, and a main position contributes to neither. Thus $D_{b'}\Phi$ is diagonal with strictly positive entries, each counted twice in real coordinates, while $D_z\Phi=0$. Since $\Phi(0,0)=0$, the real analytic implicit function theorem gives a unique small solution $b'=B(z)$ with $B(0)=0$ and $DB(0)=0$. In particular $B(z)=O(\|z\|^2)$. Conjugating all entries preserves the equations, so real $z$ gives real $B(z)$. In what follows $H(z)$ and $K(z)$ incorporate this correction.
+
+\subsection{Why the diagonal error lies in the right space}
+Let $G(z)$ concatenate the diagonals of $\PP(H(z)-T)$. We claim
+\begin{equation}\label{exactL}
+ G(z)\in L\quad\text{for every sufficiently small }z .
+\end{equation}
+For $d\in\R^a\oplus\R^b$, write $S_d=\diag(d\cdot h_u)$ and $U_d=\exp(iS_d)$. This is a product of local phase matrices. Conjugation sends $z_\alpha$ to $e^{i d\cdot w_\alpha}z_\alpha$, preserving the pattern of chosen positions. It preserves $\Phi=0$ by covariance of partial trace. Choose balls centered at zero within the uniqueness neighborhoods of the implicit function theorem and shrink the first until $B$ takes values in the second. The balls are invariant under all phases. Consequently uniqueness gives equivariance of $B$ under this action.
+
+For $d\perp L$ all $U_{\tau d}$ fix the main variables. They therefore fix $K(z)$ as well. Differentiation at $\tau=0$ gives $[S_d,K]=0$, so
+\[
+ d\cdot G(z)=\tr S_d(H-T)
+ =\tr\big((e^{-K}S_de^K-S_d)T\big)=0.
+\]
+This proves \eqref{exactL}. Without this identity, cancellation of second-order terms alone would leave uncontrolled equations at higher orders.
+
+\subsection{Solving the diagonal equations}
+The first commutator $[K,T]$ has zero diagonal. At second order we have
+\[
+ \tfrac12[K,[K,T]]_{vv}=\sum_u(C_u-C_v)|K_{vu}|^2 .
+\]
+Only a step and its reverse enter a diagonal entry, including when several comparisons share an endpoint. The auxiliary squares are of order four or higher. Summing the diagonal variations into their rows and columns gives
+\begin{equation}\label{expansion}
+ G(z)=\sum_{\alpha\in I}\delta_\alpha |z_\alpha|^2 w_\alpha+O(\|z\|^3).
+\end{equation}
+Introduce a real parameter $t$, phases $\xi_\alpha\in S^1$, and positive intensities $s_\alpha$ close to $c_\alpha$. Set
+\[
+ z_\alpha=t\sqrt{s_\alpha/\delta_\alpha}\,\xi_\alpha .
+\]
+By \eqref{exactL} and \eqref{expansion}, the rescaled equation extends analytically in local angle coordinates through $t=0$ as
+\[
+ t^{-2}G(z)=\sum_\alpha s_\alpha w_\alpha+tR_1(t,s,\xi)\in L .
+\]
+Choose $J\subset I$ whose vectors form a basis of $L$ and put $P=I\setminus J$. Keep $s_P=c_P$. The derivative with respect to $s_J$ at $(0,c,\xi)$ is the isomorphism $W_J:\R^J\to L$ with columns $w_\alpha$. The value there vanishes by \eqref{relation}.
+
+For uniformity over phases, write $y=s_J-c_J$. The equation becomes
+\[
+ y=-tW_J^{-1}R_1(t,(c_J+y,c_P),\xi).
+\]
+Take a small closed ball in $y$ on which all intensities are positive. Compactness of the phase torus bounds the right-hand side and its derivative in $y$ by a common constant times $|t|$. For small $|t|$ it maps the ball into itself with Lipschitz constant at most $1/2$. The unique solutions agree with the local analytic solutions and satisfy $s_J=c_J+O(t)$ uniformly. This solves the full marginal equations exactly.
+
+With all phases one, $H$ is real symmetric and
+$H'_{vu}(0)=\sqrt{\delta_\alpha c_\alpha}$ at every main position. The arc is nonconstant. For all phases $H$ is unitarily conjugate to $T$, so positivity and all eigenvalues, including zeros, are preserved.
+
+\section{An embedded disk in the local unitary quotient}\label{sec:disk}
+\subsection{Restoring equal rows and columns}
+Let $V_1,V_2$ embed the representative coordinate spaces isometrically into the original ones, and put $V=V_1\otimes V_2$. Then $T_0V=VT$. Extend the generator by zero, $K_0=VKV^*$. On the orthogonal complement of the representative subspace the matrix remains unchanged, giving
+\[
+ e^{K_0}T_0e^{-K_0}-T_0=V(H-T)V^*,\qquad
+ \Tr_2(VYV^*)=V_1(\Tr_2Y)V_1^* .
+\]
+The other partial trace satisfies the corresponding identity. Thus we are in the original fixed-marginal slice, with the original normalization $N$. The real arc leaves the orbit of $T_0$ immediately because the residual group $R$ fixes $T_0$. This already proves that isolation implies additivity.
+
+\subsection{Recovering phases from an orbit}
+To obtain a disk we must also distinguish different deformations from one another. For the spectral projections $\Pi_\lambda$ of $T_0$ define
+\[
+ \mathcal O(Y)=Y-\sum_\lambda\Pi_\lambda Y\Pi_\lambda .
+\]
+On the skew-Hermitian space $\mathcal O(K)=K$, the map
+\[
+ K\longmapsto\mathcal O(e^KT_0e^{-K}-T_0)
+\]
+takes values in the analogous Hermitian space. Its derivative at zero sends the $(\lambda,\mu)$ block to $(\mu-\lambda)K_{\lambda\mu}$ for $\lambda\ne\mu$, an isomorphism of real spaces. It is injective on a small Hilbert--Schmidt ball by the inverse function theorem. All chosen positions connect different heights. The group $R$ preserves this ball and commutes with every $\Pi_\lambda$. Thus if two constructed states are conjugate by $g\in R$, their small generators are conjugate by the same $g$.
+
+For a representative pair $u=(i,j)$ let $P_u$ project onto the product of its row class and column class. These projections commute with $R$ even when finer than the spectral projections of $T_0$. For each main comparison $\alpha:u\to v$ and $t>0$,
+\[
+ P_vK_0P_u=z_\alpha\,|v_*\rangle\langle u_*|\ne0 ,
+\]
+where the stars denote the chosen product basis vectors. No auxiliary entry changes both classes. The range of this block and the range of its adjoint identify the two representative lines. Any conjugation between two constructed generators must preserve these lines. Partial traces of their rank-one projections identify the factor lines too. Hence on all participating lines the same row and column phases act, giving
+\[
+ z'_\alpha=e^{i d\cdot w_\alpha}z_\alpha
+\]
+for some $d$. We require no diagonality on the unused lines.
+
+\subsection{A radial and an angular invariant}
+Choose $\alpha_0\in P$, possible by \eqref{relation}. Express $w_{\alpha_0}$ in the basis $W_J$ over $\mathbb Q$ and clear denominators. Dividing by the greatest common divisor gives a primitive integer relation $\sum_\alpha n_\alpha w_\alpha=0$ supported on $J\cup\{\alpha_0\}$ with $n_{\alpha_0}\ne0$. Choose integers $k_\alpha$ with $\sum n_\alpha k_\alpha=1$ and take $\xi_\alpha=e^{ik_\alpha\theta}$.
+
+For $t>0$ the following quantities are unchanged under any identification of two members of the family by local unitaries:
+\[
+ |z_{\alpha_0}|\sqrt{\delta_{\alpha_0}/c_{\alpha_0}}=t,\qquad
+ \prod_\alpha(z_\alpha/|z_\alpha|)^{n_\alpha}=e^{i\theta}.
+\]
+The primitive relation and the choice of $k_\alpha$ ensure that the angle is recovered without multiple winding. At $t=0$ every angle converges uniformly to the diagonal point. We therefore have a continuous injection from a sufficiently small closed disk, in polar coordinates, into $\M(A)$. It is an embedding by compactness and Hausdorffness. Shrinking the radius puts the disk inside any prescribed neighborhood of $o$. This completes the proof of Theorem~\ref{quantum}.
+
+The construction is local. It neither identifies the entire quotient with a disk nor requires the surrounding quotient to be a manifold.
